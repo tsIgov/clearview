@@ -1,0 +1,10 @@
+{
+  "name": "clearview",
+  "version": "0.1.0",
+  "description": "Clearview plugin for Claude Code",
+  "author": {
+    "name": "Tsvetan Igov"
+  },
+  "license": "MIT",
+  "keywords": []
+}

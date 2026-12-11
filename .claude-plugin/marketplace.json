@@ -1,0 +1,15 @@
+{
+  "name": "clearview",
+  "description": "Marketplace for the Clearview Claude Code plugin",
+  "owner": {
+    "name": "Tsvetan Igov"
+  },
+  "plugins": [
+    {
+      "name": "clearview",
+      "source": "./",
+      "description": "Clearview plugin for Claude Code",
+      "version": "0.1.0"
+    }
+  ]
+}
