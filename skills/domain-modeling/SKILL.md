@@ -16,7 +16,7 @@ Step in when one of these happens in the conversation or in code you're reading:
 - A term conflicts with the glossary: it's used differently from its definition, or a word listed under "Avoid:" is used in place of the agreed term.
 - A term means one thing in the conversation and another in the code.
 
-Only domain terms count. A domain term names a business concept that is specific to this project's context, like "backorder" or "settlement window" in an ordering app. General programming concepts don't count even if the project uses them a lot: timeouts, retries, caches, error types, DTOs, utility patterns. Before you step in for a term, ask yourself whether it's a concept unique to this context or a general programming concept. Only the first kind belongs.
+Only domain terms count. A domain term names a business concept that is specific to this project's context, like "backorder" or "settlement window" in an ordering app. General programming concepts don't count even if the project uses them a lot: timeouts, retries, caches, error types, DTOs, utility patterns.
 
 ## Read the glossary first
 
@@ -26,13 +26,13 @@ Before challenging anything, find out what's already agreed:
 2. If there's no map, look for a single `CONTEXT.md` at the root.
 3. Read the `CONTEXT.md` of the context the current work belongs to. If a term might belong to another context, read that one too.
 
-If none of these files exist, the project has no glossary yet. That's fine. Files are created only when there's something to write.
+If none of these files exist, there's nothing in the context yet.
 
 ## Challenging a term
 
 When you step in, pause the current task and say so in one line, then ask about the term right away. Don't save terms up for later.
 
-Each question does two things. It asks openly what the user means by the term, and it offers a proposed definition the user can accept with "yes". The user can accept it, reject it, or give their own wording. Base the proposal on the conversation, the glossary and the code, and say briefly what it's based on.
+Each question does two things. It asks openly what the user means by the term, and it offers a proposed definition the user can accept with "yes". Base the proposal on the conversation, the glossary and the code, and say briefly what it's based on.
 
 Use what you know to sharpen the question:
 
@@ -44,23 +44,19 @@ Use what you know to sharpen the question:
 
 When the discussion turns to how domain concepts relate to each other, test the relationship with concrete scenarios. Invent edge cases that force the user to be precise about where one concept ends and the next begins. For example: "An order is half shipped and the customer cancels. Is the shipped half still part of an active order, or does it become something else?"
 
-Pick scenarios that sit right on a boundary, involve timing or partial states, or combine two concepts in a way the current definitions don't cover. One sharp scenario is better than several vague ones.
+Pick scenarios that sit right on a boundary, involve timing or partial states, or combine two concepts in a way the current definitions don't cover.
 
 ## When a term is resolved
 
 A term is resolved only when the user has explicitly agreed to a definition. Don't decide on your own that a term is clear enough, even when the code and the conversation already agree.
 
-The moment a term is resolved, write it to the right `CONTEXT.md` before going back to the task. The same goes for changes to an existing entry: edit, rename or remove it as soon as the user explicitly agrees to the change.
+The moment a term is resolved, write it to the right `CONTEXT.md` before going back to the task. The same goes for changes to an existing entry: edit, rename or remove it as soon as the user explicitly agrees to the change. From then on, use the agreed term in conversation and in any code you write.
 
 If the user says "not now", "I don't know yet" or similar, don't write anything. Go back to the task and don't raise the term again in this conversation. Raise it again only when it comes up in a later conversation.
 
 ## Bounded contexts and files
 
-Each bounded context has its own `CONTEXT.md`, which is that context's canvas. For now, only its ubiquitous language section gets written. Other parts of the canvas will come later, so don't add them.
-
-### One context
-
-A project with a single bounded context has one `CONTEXT.md` at the repository root and no `CONTEXT-MAP.md`.
+Each bounded context has its own `CONTEXT.md`, which is that context's canvas. For now, only its ubiquitous language section gets written. Other parts of the canvas will come later, so don't add them. A project with a single bounded context has one `CONTEXT.md` at the repository root and no `CONTEXT-MAP.md`.
 
 ### A new context
 
@@ -72,14 +68,8 @@ When the user confirms a second context in a project that has only the root `CON
 2. Create a `CONTEXT.md` next to the code of the new context.
 3. Create `CONTEXT-MAP.md` at the root.
 
-For any later context, create its `CONTEXT.md` and add it to `CONTEXT-MAP.md`.
-
 Create every file lazily, only when there's a resolved term or a confirmed context to write into it.
 
 ### File formats
 
 Before writing to a `CONTEXT.md`, read [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md) and follow it. Before writing to `CONTEXT-MAP.md`, read [CONTEXT-MAP-FORMAT.md](CONTEXT-MAP-FORMAT.md) and follow it.
-
-## Going back to the task
-
-Once the term is written, or the user has put it off, go back to the task where you left it. Keep using the agreed term from then on, in conversation and in any code you write.

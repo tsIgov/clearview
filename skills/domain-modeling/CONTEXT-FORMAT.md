@@ -1,6 +1,6 @@
 # CONTEXT.md format
 
-Each bounded context's `CONTEXT.md` is that context's canvas. For now it holds only the ubiquitous language section:
+Each `CONTEXT.md` looks like this:
 
 ```markdown
 # Ordering
@@ -30,5 +30,3 @@ Rules for each entry:
 - Add an "Avoid:" line listing synonyms the user rejected. Leave the line out when there are none.
 
 Group terms under subheadings when natural clusters emerge. If all terms belong to one cohesive area, a flat list without subheadings is fine.
-
-When the same word means different things in two contexts, each `CONTEXT.md` defines it in its own way.
