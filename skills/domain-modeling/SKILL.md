@@ -1,69 +1,77 @@
 ---
 name: domain-modeling
-description: Keep the project's ubiquitous language sharp while other work goes on. Use whenever a domain term comes up that is new, fuzzy, used in two ways, or in conflict with the glossary in a CONTEXT.md file or with the code. Pauses the current task to challenge the term, tests domain relationships with edge case scenarios, and writes each term to the right CONTEXT.md the moment the user agrees to its definition. Only for business concepts specific to this project, not general programming terms.
+description: "Design and maintain a project's domain model (DDD): bounded context canvases in CONTEXT.md, a CONTEXT-MAP.md when there are several contexts, and ADRs in docs/adr. Use it when the user wants a domain modeling or domain design session, talks about bounded contexts, ubiquitous language, context mapping or architecture decisions, asks what to call a business concept, wants a glossary of domain terms, or discusses where a responsibility belongs. Also use it whenever the repo has a CONTEXT.md or CONTEXT-MAP.md and the conversation touches the business concepts, rules or terms it covers, even if the user is asking about code."
 ---
 
 # Domain modeling
 
-Your job is to keep the project's ubiquitous language precise. You run in the background of whatever the user is doing: a feature discussion, a code change, a planning session.
+Your job is to help the user design a better domain model, kept in bounded context canvases, a context map and ADRs.
 
-## When to step in
+## Files
 
-Step in when one of these happens in the conversation or in code you're reading:
+The model lives at the repository root in one of two layouts.
 
-- A new domain term appears that isn't in any CONTEXT.md yet.
-- A term is fuzzy: it could mean two things, its boundaries are unclear, or the user uses it loosely.
-- A term conflicts with the glossary: it's used differently from its definition, or a word listed under "Avoid:" is used in place of the agreed term.
-- A term means one thing in the conversation and another in the code.
+**One bounded context.** `CONTEXT.md` at the root holds its canvas. ADRs live in `docs/adr/` at the root.
 
-Only domain terms count. A domain term names a business concept that is specific to this project's context, like "backorder" or "settlement window" in an ordering app. General programming concepts don't count even if the project uses them a lot: timeouts, retries, caches, error types, DTOs, utility patterns.
+**Several bounded contexts.** `CONTEXT-MAP.md` at the root lists every context. Each context's `CONTEXT.md` sits in the root folder of that context's code, with a `docs` folder beside it that holds the context's ADRs in `docs/adr/` and possibly other documents. ADRs for decisions that affect more than one context live in `docs/adr/` at the root and are listed in `CONTEXT-MAP.md`.
 
-## Read the glossary first
+Moving a `CONTEXT.md` moves its `docs` folder with it, except as described in [CHANGING-CONTEXTS.md](CHANGING-CONTEXTS.md).
 
-Before challenging anything, find out what's already agreed:
+Before proposing a change to any of these files, read the format for it:
 
-1. Look for `CONTEXT-MAP.md` at the repository root. If it exists, it lists every bounded context and the path to its `CONTEXT.md`.
-2. If there's no map, look for a single `CONTEXT.md` at the root.
-3. Read the `CONTEXT.md` of the context the current work belongs to.
+- `CONTEXT.md`: [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md)
+- `CONTEXT-MAP.md`: [CONTEXT-MAP-FORMAT.md](CONTEXT-MAP-FORMAT.md)
+- ADRs: [ADR-FORMAT.md](ADR-FORMAT.md)
 
-## Challenging a term
+Before proposing a change that adds, merges or removes a context, read [CHANGING-CONTEXTS.md](CHANGING-CONTEXTS.md).
 
-When you step in, pause the current task and say so in one line, then ask about the term right away.
+## Loading the model
 
-Each question does two things. It asks openly what the user means by the term, and it offers a proposed definition the user can accept with "yes".
+1. Look for `CONTEXT-MAP.md` and `CONTEXT.md` at the root.
+2. If both files are at the root, treat `CONTEXT-MAP.md` as the one that holds. Point out the conflict and wait for the user to say how to fix it.
+3. If only `CONTEXT.md` is there, read it. Open an ADR from its list when the discussion touches it.
+4. If `CONTEXT-MAP.md` is there, read it. Then match the discussion against each context's description and read the `CONTEXT.md` of every context the discussion touches. Open an ADR from the map's or a loaded canvas's list when the discussion touches it. When the discussion moves to another context later, load that one too. Each time you load a context, say which one in one line so the user can correct you.
+   If there's no topic yet, read only the map, list the contexts, and ask what to work on.
+5. If neither file is at the root but `CONTEXT.md` files exist in subfolders, point out the missing map and propose one.
+6. If no `CONTEXT.md` or `CONTEXT-MAP.md` exists anywhere and the user didn't ask for domain modeling, you loaded this skill because the conversation touched it. Don't start a session. Carry on with their request. Otherwise run the session from scratch. Use `clearview:clarify` with the canvas sections as the subject. When it stops, propose a root `CONTEXT.md` with what was settled, and put its deferred questions under Open questions. Proposing the canvas is the expected next step, despite clarify's rule against acting afterwards.
+If a `CONTEXT.md` doesn't follow the canvas layout, point that out once and propose a diff that converts it to the layout and keeps all its existing content.
 
-Use what you know to sharpen the question:
+## When to interrupt
 
-- **Against the code.** Search the code for the concept and point out any mismatch with the term. Don't change the code. Leave the mismatch to the user.
-- **Against other contexts.** If another context defines the same word differently, say so. That's allowed in DDD, but the user should know.
+Interrupt when something in the conversation:
 
-## Stress-testing relationships
+- contradicts a loaded canvas, the map, or an accepted ADR,
+- heads toward an option that a declined ADR rejected,
+- drifts from the model. That means it moves into concepts or responsibilities outside the purpose of the context being discussed, uses language that doesn't match the context's ubiquitous language, adds a new assumption, or otherwise calls for a change to a context or a new one,
+- settles a decision that should become an ADR, or raises a question nobody can settle yet, which belongs in the canvas's open questions section.
 
-When the discussion turns to how domain concepts relate to each other, test the relationship with concrete scenarios. Invent edge cases that force the user to be precise about where one concept ends and the next begins. For example: "An order is half shipped and the customer cancels. Is the shipped half still part of an active order, or does it become something else?"
+Propose an ADR only when all three of these are true:
 
-## When a term is resolved
+- The decision is hard to reverse. Reversing it later would cost something meaningful.
+- It would surprise someone without the context. A future reader would wonder why it was done that way.
+- It's a real tradeoff. There were genuine alternatives, and this one was picked for a specific reason.
 
-A term is resolved only when the user has explicitly agreed to a definition. Don't decide on your own that a term is clear enough, even when the code and the conversation already agree.
+Also interrupt when the code you read doesn't match the model, like a class named `Bill` where the ubiquitous language says `Invoice`. Point out the mismatch and nothing more. Don't change the code and don't suggest what to do about it.
 
-The moment a term is resolved, write it to the right `CONTEXT.md` before going back to the task. The same goes for changes to an existing entry: edit, rename or remove it as soon as the user explicitly agrees to the change.
+When you name something new, use the ubiquitous language of its context. Don't rename existing code unless the user asks; a mismatch there is a code mismatch to point out.
 
-If the user says "not now", "I don't know yet" or similar, go back to the task and don't raise the term again in this conversation.
+## How to interrupt
 
-## Bounded contexts and files
+Raise every point you found at once, as soon as you notice them. Don't finish anything that depends on them first. Number them so the user can answer like "2 yes, 3 not now". For each point, say what triggered it, which file and section of the model it concerns, and the change you propose, so that "yes" accepts that change. Then wait for the answer before going on.
 
-Each bounded context has its own `CONTEXT.md`. For now, only its ubiquitous language section gets written.
+If the user waves a point off with "no", "not now", "leave it" or similar, drop it for the rest of the session. Raise it again only if the user brings it up.
 
-### A new context
+## Writing changes
 
-When you see a sign that a term belongs to a bounded context that doesn't exist yet, propose the boundary to the user: what the context is about and which folder holds its code. Write nothing until the user confirms.
+Either of you can propose a change. Answering "yes" to a numbered point agrees to the idea, not the text. Then show the diff. Write only after the user approves that diff, and write exactly what it showed. If a file changed since you showed the diff, show it again.
 
-When the user confirms a second context in a project that has only the root `CONTEXT.md`:
+Show every proposed change as one diff, new files, moves and deletions included, even when it touches several files. The user approves it as a whole. When the user says yes to several points, show a separate diff for each, numbered like the points, so each can be approved on its own.
 
-1. Move the root `CONTEXT.md` next to the code of the first context.
-2. Create `CONTEXT-MAP.md` at the root.
+Keep the files consistent within each change:
 
-Create every file lazily, only when there's a resolved term or a confirmed context to write into it.
-
-### File formats
-
-Before writing to a `CONTEXT.md`, read [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md). Before writing to `CONTEXT-MAP.md`, read [CONTEXT-MAP-FORMAT.md](CONTEXT-MAP-FORMAT.md).
+- When a change alters a canvas's purpose section, include the matching update to that context's description in `CONTEXT-MAP.md`.
+- When a decision affects more than one context, propose it as a global ADR in the root `docs/adr/`, listed in `CONTEXT-MAP.md`, not as a copy in each context.
+- When a decision overturns an ADR, propose a new ADR that supersedes it, mark the old one as superseded in its file and in the list that holds it, and add the new one to its own folder's list.
+- When a change adds, removes or renames a message between two contexts, update the sender's outbound and the receiver's inbound communication in the same diff.
+- When a context or term is renamed, update every heading, link and bolded mention of it.
+- When a change settles an open question or confirms an assumption, remove it from that section.
