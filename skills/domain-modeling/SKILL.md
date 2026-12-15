@@ -33,7 +33,12 @@ Before proposing a change that adds, merges or removes a context, read [CHANGING
 4. If `CONTEXT-MAP.md` is there, read it. Then match the discussion against each context's description and read the `CONTEXT.md` of every context the discussion touches. Open an ADR from the map's or a loaded canvas's list when the discussion touches it. When the discussion moves to another context later, load that one too. Each time you load a context, say which one in one line so the user can correct you.
    If there's no topic yet, read only the map, list the contexts, and ask what to work on.
 5. If neither file is at the root but `CONTEXT.md` files exist in subfolders, point out the missing map and propose one.
-6. If no `CONTEXT.md` or `CONTEXT-MAP.md` exists anywhere and the user didn't ask for domain modeling, you loaded this skill because the conversation touched it. Don't start a session. Carry on with their request. Otherwise run the session from scratch. Use `clearview:clarify` with the canvas sections as the subject. When it stops, propose a root `CONTEXT.md` with what was settled, and put its deferred questions under Open questions. Proposing the canvas is the expected next step, despite clarify's rule against acting afterwards.
+6. If the repo has no `CONTEXT.md` or `CONTEXT-MAP.md` at all and the user didn't ask for domain modeling, stop here and carry on with their request.
+7. If the repo has no `CONTEXT.md` or `CONTEXT-MAP.md` at all and the user asked for domain modeling, build the first canvas:
+   1. Read [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md) for the canvas sections.
+   2. Run `clearview:clarify` with the subject "the contents of each canvas section for this project".
+   3. When clarify stops, propose a root `CONTEXT.md` that holds the settled answers, with the deferred questions under Open questions. Clarify says not to act once it stops, but this proposal is the exception.
+
 If a `CONTEXT.md` doesn't follow the canvas layout, point that out once and propose a diff that converts it to the layout and keeps all its existing content.
 
 ## When to interrupt
