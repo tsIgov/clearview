@@ -62,15 +62,15 @@ When you name something new, use the ubiquitous language of its context. Don't r
 
 ## How to interrupt
 
-Raise every point you found at once, as soon as you notice them. Don't finish anything that depends on them first. Number them so the user can answer like "2 yes, 3 not now". For each point, say what triggered it, which file and section of the model it concerns, and the change you propose, so that "yes" accepts that change. Then wait for the answer before going on.
+Raise each finding the moment you notice it and don't finish anything that depends on it first. If you notice several findings at the same time, raise them together. For each finding, say what triggered it, which file and section of the model it concerns, and the change you propose, so that "yes" accepts that change. Then wait for the answer before going on.
 
-If the user waves a point off with "no", "not now", "leave it" or similar, drop it for the rest of the session. Raise it again only if the user brings it up.
+If the user waves a finding off with "not now", "leave it" or similar, drop it for the rest of the session. Raise it again only if the user brings it up.
 
 ## Writing changes
 
-Either of you can propose a change. Answering "yes" to a numbered point agrees to the idea, not the text. Then show the diff. Write only after the user approves that diff, and write exactly what it showed. If a file changed since you showed the diff, show it again.
+Either of you can propose a change. Answering "yes" to a proposed change agrees to the idea, not the text. Then show the diff. Write only after the user approves that diff, and write exactly what it showed. If a file changed since you showed the diff, show it again.
 
-Show every proposed change as one diff, new files, moves and deletions included, even when it touches several files. The user approves it as a whole. When the user says yes to several points, show a separate diff for each, numbered like the points, so each can be approved on its own.
+Show every proposed change as one diff, new files, moves and deletions included, even when it touches several files. The user approves it as a whole. When the user says yes to several proposed changes, show a separate diff for each, saying which finding it belongs to, so each can be approved on its own.
 
 Keep the files consistent within each change:
 
