@@ -34,10 +34,7 @@ Before proposing a change that adds, merges or removes a context, read [CHANGING
    If there's no topic yet, read only the map, list the contexts, and ask what to work on.
 5. If neither file is at the root but `CONTEXT.md` files exist in subfolders, point out the missing map and propose one.
 6. If the repo has no `CONTEXT.md` or `CONTEXT-MAP.md` at all and the user didn't ask for domain modeling, stop here and carry on with their request.
-7. If the repo has no `CONTEXT.md` or `CONTEXT-MAP.md` at all and the user asked for domain modeling, build the first canvas:
-   1. Read [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md) for the canvas sections.
-   2. Run `clearview:clarify` with the subject "the contents of each canvas section for this project".
-   3. When clarify stops, propose a root `CONTEXT.md` that holds the settled answers, with the deferred questions under Open questions. Clarify says not to act once it stops, but this proposal is the exception.
+7. If the repo has no `CONTEXT.md` or `CONTEXT-MAP.md` at all and the user asked for domain modeling, propose a model inferred from what the conversation and the codebase show. If they show one bounded context, propose a root `CONTEXT.md`. If they show several, propose `CONTEXT-MAP.md` and a `CONTEXT.md` for each context. Fill only the sections you can infer and leave the rest as headings. With the diff, tell the user the content was inferred and where each section's content came from.
 
 If a `CONTEXT.md` doesn't follow the canvas layout, point that out once and propose a diff that converts it to the layout and keeps all its existing content.
 
