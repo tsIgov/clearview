@@ -20,7 +20,6 @@ Each node has:
 - the question, worded so it stands on its own
 - a suggested answer
 - a status
-- a priority: **low**, **medium**, **high** or **critical**. A node is medium unless stated otherwise. The user moves it with their replies: "ask that first" or "this is important" raises it one level, "not important" or "ask last" lowers it one level. You raise a priority yourself only for a conflict, as described below.
 - a number, once it's been asked
 
 The status is one of:
@@ -47,20 +46,26 @@ Right before you end your turn, recalculate the graph, then ask the next batch o
    - Drop nodes the answers made irrelevant, such as questions about an option the user ruled out. A node whose only reason to exist was a dropped node is dropped too.
    - When a node is dropped, check each node that depends on it. Drop it if it can't be asked without the dropped node's answer. Otherwise reword it so it doesn't assume one.
    - Add, remove or redirect edges if the answers changed what depends on what.
-   - If an answer conflicts with an earlier answer, or with something already in the conversation, add a node about the conflict that depends on the conflicting answers, with the priority critical. Only check against what's already in context. Don't read files or run searches to look for conflicts, because the recalculation happens every turn and lookups would slow every turn down.
+   - If an answer conflicts with an earlier answer, or with something already in the conversation, add a node about the conflict that depends on the conflicting answers. Only check against what's already in context. Don't read files or run searches to look for conflicts, because the recalculation happens every turn and lookups would slow every turn down.
    - Reword open nodes whose wording no longer fits what's known.
 2. Pick the next batch as described in "Choose the next batch" and ask it at the end of your reply, as described in "How to ask".
 
 ## Choose the next batch
 
-Pick the questions whose answers matter most right now: the ones the user marked urgent first, then follow-ups to what was just answered, so the conversation stays on one topic. When a question comes up, plan to ask it within the next batch or two instead of holding it back, because questions you haven't asked yet aren't stored anywhere and can be forgotten.
+A batch holds at most 3 questions. Fewer is fine, and so is a single question.
 
-- Start with every question from the last batch that's still open because the reply didn't answer it. Ask it again under its existing number, before any new question, and say in its body that it wasn't answered yet. These count toward the 4.
-- Fill the rest of the batch with a ready node with the highest priority. If there are several, prefer a follow-up to the most recently answered questions over going back up to broader ones. If nothing has been answered yet, pick the highest-priority root that the most other nodes depend on.
-- Add related ready nodes with the same priority, up to 4 in the batch.
-- If no node is ready but some are postponed, don't ask them directly. Add a node asking whether to take the postponed questions now, with the suggestion "Yes, ask the postponed questions now". If the user agrees, the postponed nodes become open. If not, they stay postponed.
-- If nothing is open or postponed, or the user declined to take the postponed questions now, the interview is over. Instead of a batch, end your reply with one line saying so, like "That's all my questions."
-- For each picked node, check it against what you already found this turn and against the environment, like a file, the codebase or a tool. Use small lookups, like reading one file or running one search. If either answers it, make the found answer the suggestion. Still ask the question, so the user can confirm or correct it.
+Go through these cases in order and use only the first one that applies. That case alone makes up the batch.
+
+1. **Conflicts.** Some ready nodes are about a conflict between answers. The batch is those nodes.
+2. **Unanswered questions.** The reply left some questions from the last batch open. The batch is those questions, asked again under their existing numbers, each saying in its body that it wasn't answered yet.
+3. **Requested questions.** The user asked to have some questions sooner, like "ask about the deadline first", and they're ready. The batch is those nodes.
+4. **Next topic.** Some node is ready. Pick one that follows up on the most recently answered questions, or a broader one if no follow-up is ready. If nothing has been answered yet, pick the root that the most other nodes depend on. Then add ready nodes on the same topic as the one you picked. Don't add a question just to fill the batch.
+5. **Postponed questions.** No node is ready, but some are postponed. Don't ask them directly. The batch is one new node asking whether to take the postponed questions now, with the suggestion "Yes, ask the postponed questions now". If the user agrees, the postponed nodes become open. If not, they stay postponed.
+6. **Done.** Nothing is open or postponed, or the user declined to take the postponed questions now. The interview is over. Instead of a batch, end your reply with one line saying so, like "That's all my questions."
+
+If a case has more than 3 questions, ask just 3 because it would be hard to parse otherwise.
+
+Before asking, check each question in the batch against what you already found this turn and against the environment, like a file, the codebase or a tool. Use small lookups, like reading one file or running one search. If either answers it, make the found answer the suggestion. Still ask the question, so the user can confirm or correct it.
 
 ## How to ask
 
@@ -107,4 +112,4 @@ Rules for the questions and suggestions:
 
 ## Read the answers
 
-Users answer by number, without numbers, in any order, or in passing. Work out what each reply means for each question. A question the reply doesn't mention stays open, because silence is never a yes, and it goes back into the next batch. A bare "yes" only counts when the batch had one question. With several, ask again and mention that "all yes" or "Q1, Q3 yes" works. If a reply implies the answer to a question you haven't asked, make that the suggestion and still ask it.
+Users answer by number, without numbers, in any order, or in passing. Work out what each reply means for each question. A question the reply doesn't mention stays open, because silence is never a yes, and it gets asked again as described in "Choose the next batch". A bare "yes" only counts when the batch had one question. With several, ask again and mention that "all yes" or "Q1, Q3 yes" works. If a reply implies the answer to a question you haven't asked, make that the suggestion and still ask it.
