@@ -60,7 +60,7 @@ Go through these cases in order and use only the first one that applies. That ca
 2. **Unanswered questions.** The reply left some questions from the last batch open. The batch is those questions, asked again under their existing numbers, each saying in its body that it wasn't answered yet.
 3. **Requested questions.** The user asked to have some questions sooner, like "ask about the deadline first", and they're ready. The batch is those nodes.
 4. **Next topic.** Some node is ready. Pick one that follows up on the most recently answered questions, or a broader one if no follow-up is ready. If nothing has been answered yet, pick the root that the most other nodes depend on. Then add ready nodes on the same topic as the one you picked. Don't add a question just to fill the batch.
-5. **Postponed questions.** No node is ready, but some are postponed. Don't ask them directly. The batch is one new node asking whether to take the postponed questions now, with the suggestion "Yes, ask the postponed questions now". If the user agrees, the postponed nodes become open. If not, they stay postponed.
+5. **Postponed questions.** No node is ready, but some are postponed. Don't ask them directly, and don't add a node for this. Instead of a batch, end your reply with one plain line asking whether to take them now, like "There are 2 postponed questions left. Want to go through them now?" If the user agrees, the postponed nodes become open. If not, the interview is over, as in case 6, and the postponed nodes keep their status in case the interview picks up again later.
 6. **Done.** Nothing is open or postponed, or the user declined to take the postponed questions now. The interview is over. Instead of a batch, end your reply with one line saying so, like "That's all my questions."
 
 If a case has more than 3 questions, ask just 3 because it would be hard to parse otherwise.
@@ -104,11 +104,12 @@ Use "question" instead of "questions" when the number is 1. Don't reword the lin
 Rules for the questions and suggestions:
 
 - Make each question stand on its own. If it depends on an earlier answer, mention that answer in a few words.
+- Write the title as an open question, starting with what, which, how, when, where or similar. Never write a title that can be answered with yes or no, because then "yes" could answer the title or accept the suggestion, and the two can mean opposite things. "Should tokens be cached?" with 👉 "Fetch them fresh on every request" is wrong. "How should tokens be cached?" with the same suggestion is right.
 - Write the suggested answer as a statement, not a question. Don't offer two options in one suggestion.
-- A "yes" must accept exactly the suggested answer, nothing less and nothing more. "Does the alert need to be fast?" with the suggestion "Within 5 minutes" is wrong, because "yes" would only mean "fast" and leave the 5 minutes unconfirmed.
+- A "yes" or "no" in a reply always refers to the 👉 line, and a "yes" must accept exactly the suggested answer, nothing less and nothing more. "How fast does the alert need to fire?" with the suggestion "Fast" is wrong, because "yes" would leave the actual deadline unconfirmed. Write 👉 "Within 5 minutes" instead.
 - When the suggestion is a change you want to make, like an edit to a file, describe the change exactly, so that "yes" approves that change and nothing else.
-- Don't write negative questions or suggestions, because "no" to them is ambiguous. Write "Should the cache be cleared on logout?", not "Shouldn't the cache be cleared on logout?", and 👉 "Tokens are fetched fresh on every request", not 👉 "Don't cache tokens".
-- Before sending, read each question with "yes" as the reply and check that it means the user agreed to the 👉 line word for word. If it doesn't, reword the question.
+- Don't write negative suggestions, because "no" to them is ambiguous. Write 👉 "Tokens are fetched fresh on every request", not 👉 "Don't cache tokens".
+- Before sending, check each question twice. First, make sure its title can't be answered with yes or no. Then read it with "yes" as the reply and check that it means the user agreed to the 👉 line word for word. If either check fails, reword the question.
 
 ## Read the answers
 
