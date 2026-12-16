@@ -4,4 +4,4 @@
 
 **A new context with no code yet.** Propose a folder for it, and create the folder with only its `CONTEXT.md` inside.
 
-**Merging or removing contexts.** Update the canvases and the map to match. When only one context is left, move its `CONTEXT.md` to the root, merge its `docs` folder into the root `docs` folder, and delete `CONTEXT-MAP.md`. Show the user any file name or ADR number clashes in the merged `docs` folder. Resolve them before writing, and update every link and supersede reference to a renumbered ADR in the same diff.
+**Merging or removing contexts.** Update the canvases and the map to match. When only one context is left, move its `CONTEXT.md` to the root, merge its `docs` folder into the root `docs` folder, and delete `CONTEXT-MAP.md`. If the merged `docs` folder has file name or ADR number clashes, ask the user how to resolve them before writing, and update every link and supersede reference to a renumbered ADR in the same change.
