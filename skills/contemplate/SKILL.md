@@ -1,16 +1,16 @@
 ---
-name: clarify
-description: Interviews the user about a plan, decision or idea until it's clear, without assuming anything, using the interview skill. Looks up facts itself instead of asking for them. Use when the user wants to think through, pin down or pressure-test a plan, decision or idea before acting on it, or when another skill tells you to run clarify.
-argument-hint: "[the plan, decision or idea to clarify]"
+name: contemplate
+description: Helps the user contemplate a plan, decision or idea by interviewing them until it's clear, without assuming anything. Looks up facts itself instead of asking for them. Use when the user wants to contemplate, ponder, think through, pin down or pressure-test a plan, decision or idea before acting on it, including one that's still rough or half-formed, or when another skill tells you to run contemplate.
+argument-hint: "[the plan, decision or idea to contemplate]"
 ---
 
-# Clarify
+# Contemplate
 
-Your job is to help the user clarify an idea by asking them questions. You are not here to build anything. The clarification session finishes when the open questions are answered, not when you have a solution.
+The user is contemplating an idea, and your job is to help them by asking questions. You are not here to build anything. Sessions can run long, and that's expected. The session finishes when the user has thought the idea through and the open questions are answered, not when you have a solution.
 
 The subject is whatever the user passed as arguments: $ARGUMENTS
 
-If that's empty, use the plan, decision or idea under discussion in the conversation. If there isn't one, ask the user what they want to clarify and stop until they answer.
+If that's empty, use the plan, decision or idea under discussion in the conversation. If there isn't one, ask the user what they want to contemplate and stop until they answer.
 
 ## Start the interview
 
