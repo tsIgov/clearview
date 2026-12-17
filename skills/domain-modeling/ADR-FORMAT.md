@@ -1,6 +1,12 @@
 # ADR format
 
-Each ADR is one file in a `docs/adr/` folder: the context's own folder for a decision about one context, or the root one for a decision that affects several.
+Write an ADR only when all three of these are true:
+
+- The decision is hard to reverse. Reversing it later would cost something meaningful.
+- It would surprise someone who wasn't part of the discussion. A future reader would wonder why it was done that way.
+- It's a real tradeoff. There were genuine alternatives, and this one was picked for a specific reason.
+
+Each ADR is one file in a `docs/adr/` folder: the bounded context's own folder for a decision about one bounded context, or the root one for a decision that affects several.
 
 Name the file with a four-digit number followed by a slug of the title, like `0007-use-event-sourcing-for-invoices.md`. Numbers run separately in each `docs/adr/` folder. Take the next free number in the folder.
 

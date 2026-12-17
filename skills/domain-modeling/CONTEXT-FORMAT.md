@@ -1,6 +1,6 @@
 # CONTEXT.md format
 
-A `CONTEXT.md` holds one bounded context canvas, following the [ddd-crew bounded context canvas](https://github.com/ddd-crew/bounded-context-canvas), plus an ADR section.
+A `CONTEXT.md` holds one bounded context canvas, following the [ddd-crew bounded context canvas](https://github.com/ddd-crew/bounded-context-canvas).
 
 Every `CONTEXT.md` contains all sections below, in this order. A section with nothing settled yet stays as its heading only.
 
@@ -72,13 +72,6 @@ Avoid: deadline
 
 - Share of invoices paid by their due date.
 
-## ADRs
-
-- [0001 Issue invoices on delivery](docs/adr/0001-issue-invoices-on-delivery.md): invoices are issued when an order is delivered, not when it is placed.
-- [0002 Split invoices per shipment](docs/adr/0002-split-invoices-per-shipment.md) (Declined): one invoice per shipment would confuse customers with partial deliveries.
-- [0003 Store invoices as rows](docs/adr/0003-store-invoices-as-rows.md) (Superseded by 0004): invoices are stored as mutable rows.
-- [0004 Use event sourcing for invoices](docs/adr/0004-use-event-sourcing-for-invoices.md): invoice state is rebuilt from events so audits can see every step.
-
 ## Open questions
 
 - Can a customer dispute part of an invoice?
@@ -86,9 +79,9 @@ Avoid: deadline
 
 ## Sections
 
-**Name.** The top heading is the context's name, the same one `CONTEXT-MAP.md` uses.
+**Name.** The top heading is the bounded context's name, the same one `CONTEXT-MAP.md` uses.
 
-**Purpose.** What the context does for the business, in a few sentences.
+**Purpose.** What the bounded context does for the business, in a few sentences.
 
 **Strategic classification.** Three values:
 
@@ -96,14 +89,17 @@ Avoid: deadline
 - Business model: revenue, engagement, compliance or cost reduction.
 - Evolution: genesis, custom built, product or commodity.
 
-**Domain roles.** The roles the context plays, like specification model, execution model, analysis, gateway or draft.
+**Domain roles.** The roles the bounded context plays, like specification model, execution model, analysis, gateway or draft.
 
-**Inbound communication.** One subsection per collaborator that sends messages to this context: another bounded context, a frontend, or users acting directly. Each has:
+**Inbound communication.** One subsection per collaborator that sends messages to this bounded context: another bounded context, a frontend, an external system, or users acting directly. Each has:
 
-- Relationship: how the two models and teams influence each other, using the patterns from [ddd-crew context mapping](https://github.com/ddd-crew/context-mapping). Say which side is upstream and which is downstream, and the pattern on each side, such as open host service, published language, anticorruption layer, conformist, shared kernel, partnership, customer-supplier or separate ways.
-- Messages: each one labeled as a command, a query or an event.
+- Relationship: which side is upstream and which is downstream, and the pattern each side takes, from [CONTEXT-MAPPING.md](CONTEXT-MAPPING.md).
+- Messages: each one labeled as one of these kinds:
+  - Command: asks the receiver to do something, and the receiver can refuse.
+  - Query: asks for information and changes nothing.
+  - Event: announces something that already happened, so it's named in the past tense, like `OrderDelivered`.
 
-**Outbound communication.** One subsection per collaborator this context sends messages to, with its messages labeled the same way. The relationship is recorded in the receiving context's inbound communication. If the receiver has no `CONTEXT.md`, add the Relationship line here.
+**Outbound communication.** One subsection per collaborator this bounded context sends messages to, with its messages labeled the same way. The relationship is recorded in the receiving bounded context's inbound communication. If the receiver has no `CONTEXT.md`, add the Relationship line here. Every message between two bounded contexts appears in both canvases, under the sender's outbound and the receiver's inbound communication, with the same name and kind. Add, remove or rename it in both at once.
 
 **Ubiquitous language.** One entry per term:
 
@@ -111,12 +107,14 @@ Avoid: deadline
 - A one or two sentence definition of what the thing is. Bold other terms only when they're defined in the same `CONTEXT.md`.
 - An "Avoid:" line with words not to use in its place, when there are any.
 
-**Business decisions.** The business rules and policies the context enforces.
+**Business decisions.** The key business decisions the bounded context enforces. A rule is key when the business chose it and could have chosen differently, and a domain expert would recognize it as policy. Validation, data integrity checks and technical constraints don't go here or anywhere else in the model. When a decision also has an ADR, the entry links to it.
 
-**Assumptions.** What the design takes as true without having verified it.
+**Assumptions.** What the design takes as true without having verified it, when the design would have to change if it turned out wrong. Assumptions whose failure would only touch implementation details don't go here or anywhere else in the model. Remove an assumption once it's confirmed or broken.
 
-**Verification metrics.** How you'd tell whether the context's boundaries and design work.
+**Verification metrics.** How you'd tell whether the bounded context's boundaries and design work.
 
-**ADRs.** One entry per ADR of this context, linking to its file in `docs/adr/` with its number and title, followed by a one-line summary. Mark a declined ADR with "(Declined)" after the link, and a superseded one with "(Superseded by 0009)", using the number of the ADR that replaced it. If that ADR is in another `docs/adr/` folder, write it as a link to its file instead of a bare number.
+**Open questions.** Questions nobody can settle yet whose answer would be a key business decision, like "Can a customer dispute part of an invoice?" Other unsettled questions don't go here or anywhere else in the model. Remove a question once it's settled.
 
-**Open questions.** Questions the design raised that nobody can settle yet.
+## Renaming
+
+When a bounded context or a term is renamed, update every heading, link and bolded mention of it in every canvas and in `CONTEXT-MAP.md`.

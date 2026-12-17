@@ -7,6 +7,6 @@ disable-model-invocation: true
 
 # Explore domain
 
-Invoke the `clearview:domain-modeling` skill with the Skill tool. Running this skill counts as the user asking for domain modeling.
+Invoke the `clearview:domain-modeling` skill with the Skill tool.
 
 Then invoke the `clearview:contemplate` skill with the Skill tool, passing the idea as its argument: $ARGUMENTS
