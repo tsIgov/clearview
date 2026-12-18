@@ -1,4 +1,4 @@
-# Writing canvases
+# What belongs in the model
 
 What may go into a canvas, on top of the canvas format.
 
@@ -21,10 +21,6 @@ An assumption goes in only when the design would have to change if it turned out
 ## Open questions
 
 Only questions that pass the test under **Open questions** in the canvas format go in. Other unsettled questions don't go here or anywhere else in the model. Remove a question once it's settled.
-
-## Messages
-
-Add, remove or rename a message in the sender's and the receiver's canvas at once. If the receiver has no `BOUNDED-CONTEXT.md`, add the Relationship line to the sender's outbound communication.
 
 ## Relationships
 

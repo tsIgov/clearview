@@ -2,7 +2,7 @@
 
 Work out from the README, the code and the conversation whether the project has one bounded context or several, and where each one's code lives. If the boundaries aren't clear, ask about them immediately, because everything else depends on them. Check the code against the signs in "The set of bounded contexts needs to change" in [STEPPING-IN.md](STEPPING-IN.md). When a sign points to more bounded contexts than the code's folders suggest, the boundaries aren't clear.
 
-Gather everything the README, the code and the conversation say about each canvas section. Separate what the sources settle from what they only imply. A rule the code enforces without showing whether the business chose it is implied, and so are two names that may be the same concept. For terms, business decisions and assumptions, count only what passes their tests in [WRITING-CANVASES.md](WRITING-CANVASES.md).
+Gather everything the README, the code and the conversation say about each canvas section. Separate what the sources settle from what they only imply. A rule the code enforces without showing whether the business chose it is implied, and so are two names that may be the same concept. For terms, business decisions and assumptions, count only what passes their tests in [WHAT-BELONGS.md](WHAT-BELONGS.md).
 
 Then create the files right away, and give each file every section heading from the canvas format. Write only what the sources settle. Sections with nothing settled stay as headings. When the sources don't settle a bounded context's name, use a provisional one taken from its code folder, like `Billing` for `src/billing/`.
 

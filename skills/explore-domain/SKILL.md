@@ -23,15 +23,15 @@ Do all four steps in the same turn. Don't wait for answers to anything a step as
 
 ## Writing to the model
 
-Agreement is not the test for writing something down. Before writing a rule or a term, check it against its test in [WRITING-CANVASES.md](WRITING-CANVASES.md). Writing a user's answer or a name from the code into the canvas is the default failure, so when a rule or a term fails the check, leave it out and say nothing.
+Agreement is not the test for writing something down. Before writing a rule or a term, check it against its test in [WHAT-BELONGS.md](WHAT-BELONGS.md). Writing a user's answer or a name from the code into the canvas is the default failure, so when a rule or a term fails the check, leave it out and say nothing.
 
-Before writing anything to a canvas, check that every business concept in it has a term in the ubiquitous language, as "Using the language" in [WRITING-CANVASES.md](WRITING-CANVASES.md) describes. When one is missing, add the term in the same diff. When its definition isn't settled, ask for it before writing.
+Before writing anything to a canvas, check that every business concept in it has a term in the ubiquitous language, as "Using the language" in [WHAT-BELONGS.md](WHAT-BELONGS.md) describes. When one is missing, add the term in the same diff. When its definition isn't settled, ask for it before writing.
 
 When you and the user agree on something the model should hold, write it right away and show the change as a diff. Don't ask again before writing, because the agreement already settled it.
 
 Before writing, read the reference for what you're touching:
 
-- a `BOUNDED-CONTEXT.md`: [WRITING-CANVASES.md](WRITING-CANVASES.md), on top of the canvas format
+- a `BOUNDED-CONTEXT.md`: [WHAT-BELONGS.md](WHAT-BELONGS.md), on top of the canvas format
 - a decision that may need an ADR: [ADR-FORMAT.md](ADR-FORMAT.md)
 - adding, splitting, merging or removing a bounded context: [CHANGING-CONTEXTS.md](CHANGING-CONTEXTS.md)
 
