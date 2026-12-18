@@ -1,6 +1,6 @@
 ---
 name: explore-domain
-description: "Explore an idea that might change the domain model. Loads the domain model, creates it from the code when there is none, and runs the contemplate skill on the idea. For the rest of the session, steps in whenever something said or written disagrees with the model or belongs in it, and writes accepted changes to the canvases, map and ADRs."
+description: "Explore an idea that might change the domain model. Loads the domain model, creates it from the code when there is none, and runs the contemplate skill on the idea. For the rest of the session, steps in whenever something said or written disagrees with the model or belongs in it, and writes accepted changes to the canvases and ADRs."
 argument-hint: "[the domain idea to explore]"
 disable-model-invocation: true
 ---
@@ -16,9 +16,8 @@ Do all three steps in the same turn. Don't wait for answers to anything a step a
 1. Invoke the `clearview:load-domain` skill with the Skill tool. It finds the model, loads the canvases the conversation touches and defines the terms this skill uses.
 2. Fix what it found:
    - **No model at all.** Create the model from what you can infer, right away, following [CREATING-THE-MODEL.md](CREATING-THE-MODEL.md).
-   - **Both `CONTEXT-MAP.md` and `CONTEXT.md` at the root.** Treat `CONTEXT-MAP.md` as the one that holds, and propose how to fix the conflict.
-   - **`CONTEXT.md` files in subfolders but no `CONTEXT-MAP.md`.** Find every `CONTEXT.md` in the repo and read each one's name and purpose, then propose a `CONTEXT-MAP.md` that lists them.
-   - **A `CONTEXT.md` that doesn't follow the canvas format.** Point it out once and propose converting it, keeping all of its content.
+   - **A `BOUNDED-CONTEXT.md` at the root alongside others in subfolders.** Point it out once and propose moving it into its bounded context's code folder, following [CHANGING-CONTEXTS.md](CHANGING-CONTEXTS.md).
+   - **A `BOUNDED-CONTEXT.md` that doesn't follow the canvas format.** Point it out once and propose converting it, keeping all of its content.
 3. Invoke the `clearview:contemplate` skill with the Skill tool, passing the idea as its argument: $ARGUMENTS
 
 ## When to step in
@@ -120,8 +119,7 @@ When you and the user agree on something the model should hold, write it right a
 
 Before writing, read the reference for what you're touching:
 
-- a `CONTEXT.md`: the `load-domain` skill's [CONTEXT-FORMAT.md](../load-domain/CONTEXT-FORMAT.md) and [WRITING-CANVASES.md](WRITING-CANVASES.md)
-- `CONTEXT-MAP.md`: the `load-domain` skill's [CONTEXT-MAP-FORMAT.md](../load-domain/CONTEXT-MAP-FORMAT.md) and "The context map" in [WRITING-CANVASES.md](WRITING-CANVASES.md)
+- a `BOUNDED-CONTEXT.md`: the `load-domain` skill's [BOUNDED-CONTEXT-FORMAT.md](../load-domain/BOUNDED-CONTEXT-FORMAT.md) and [WRITING-CANVASES.md](WRITING-CANVASES.md)
 - a decision that may need an ADR: [ADR-FORMAT.md](ADR-FORMAT.md)
 - a Relationship line: the `load-domain` skill's [CONTEXT-MAPPING.md](../load-domain/CONTEXT-MAPPING.md) and "Relationships" in [WRITING-CANVASES.md](WRITING-CANVASES.md)
 - adding, splitting, merging or removing a bounded context: [CHANGING-CONTEXTS.md](CHANGING-CONTEXTS.md) and the `load-domain` skill's [CONTEXT-MAPPING.md](../load-domain/CONTEXT-MAPPING.md)

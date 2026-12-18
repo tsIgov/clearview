@@ -1,6 +1,6 @@
 # Writing canvases
 
-What may go into a canvas, on top of the format in the `load-domain` skill's [CONTEXT-FORMAT.md](../load-domain/CONTEXT-FORMAT.md).
+What may go into a canvas, on top of the format in the `load-domain` skill's [BOUNDED-CONTEXT-FORMAT.md](../load-domain/BOUNDED-CONTEXT-FORMAT.md).
 
 ## Terms
 
@@ -20,11 +20,11 @@ An assumption goes in only when the design would have to change if it turned out
 
 ## Open questions
 
-Only questions that pass the test in [CONTEXT-FORMAT.md](../load-domain/CONTEXT-FORMAT.md) go in. Other unsettled questions don't go here or anywhere else in the model. Remove a question once it's settled.
+Only questions that pass the test in [BOUNDED-CONTEXT-FORMAT.md](../load-domain/BOUNDED-CONTEXT-FORMAT.md) go in. Other unsettled questions don't go here or anywhere else in the model. Remove a question once it's settled.
 
 ## Messages
 
-Add, remove or rename a message in the sender's and the receiver's canvas at once. If the receiver has no `CONTEXT.md`, add the Relationship line to the sender's outbound communication.
+Add, remove or rename a message in the sender's and the receiver's canvas at once. If the receiver has no `BOUNDED-CONTEXT.md`, add the Relationship line to the sender's outbound communication.
 
 ## Relationships
 
@@ -38,10 +38,6 @@ The patterns are defined in the `load-domain` skill's [CONTEXT-MAPPING.md](../lo
 
 Every business concept a canvas mentions needs a term, including in message names. When a concept has none, add the term in the same change if it passes the test under **Terms**. If it doesn't, reword the text without it.
 
-## The context map
-
-Keep each bounded context's description in `CONTEXT-MAP.md` in step with the purpose section of its canvas, following the `load-domain` skill's [CONTEXT-MAP-FORMAT.md](../load-domain/CONTEXT-MAP-FORMAT.md).
-
 ## Renaming
 
-When a bounded context or a term is renamed, update every heading, link and bolded mention of it in every canvas and in `CONTEXT-MAP.md`.
+When a bounded context or a term is renamed, update every heading, link and bolded mention of it in every canvas.

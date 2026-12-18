@@ -1,8 +1,8 @@
-# CONTEXT.md format
+# BOUNDED-CONTEXT.md format
 
-A `CONTEXT.md` holds one bounded context canvas, following the [ddd-crew bounded context canvas](https://github.com/ddd-crew/bounded-context-canvas).
+A `BOUNDED-CONTEXT.md` holds one bounded context canvas, following the [ddd-crew bounded context canvas](https://github.com/ddd-crew/bounded-context-canvas).
 
-Every `CONTEXT.md` contains all sections below, in this order. A section that is only a heading has nothing settled yet.
+Every `BOUNDED-CONTEXT.md` contains all sections below, in this order. A section that is only a heading has nothing settled yet.
 
 ```markdown
 # Billing
@@ -97,9 +97,9 @@ An **open invoice** past its **due date**.
 
 ## Sections
 
-**Name.** The top heading is the bounded context's name, the same one `CONTEXT-MAP.md` uses.
+**Name.** The top heading is the bounded context's name.
 
-**Purpose.** What the bounded context does for the business, in a few sentences.
+**Purpose.** What the bounded context does for the business, in a few sentences naming its main concepts and responsibilities. It's what a discussion is matched against to decide which canvases to load.
 
 **Strategic classification.** Three values:
 
@@ -111,18 +111,18 @@ An **open invoice** past its **due date**.
 
 **Inbound communication.** One subsection per collaborator that sends messages to this bounded context: another bounded context, a frontend, an external system, or users acting directly. Each has:
 
-- Relationship: which side is upstream and which is downstream, and the pattern each side takes, from [CONTEXT-MAPPING.md](CONTEXT-MAPPING.md). A mutual relationship names both sides and the pattern instead, like "Relationship: Ordering and Billing are partners." When the collaborator has no `CONTEXT.md`, name its pattern only when it's known. For users acting directly, leave out the Relationship line.
+- Relationship: which side is upstream and which is downstream, and the pattern each side takes, from [CONTEXT-MAPPING.md](CONTEXT-MAPPING.md). A mutual relationship names both sides and the pattern instead, like "Relationship: Ordering and Billing are partners." When the collaborator has no `BOUNDED-CONTEXT.md`, name its pattern only when it's known. For users acting directly, leave out the Relationship line.
 - Messages: each one labeled as one of these kinds:
   - Command: asks the receiver to do something, and the receiver can refuse.
   - Query: asks for information and changes nothing.
   - Event: announces something that already happened, so it's named in the past tense, like `OrderDelivered`.
 
-**Outbound communication.** One subsection per collaborator this bounded context sends messages to, with its messages labeled the same way. The relationship is recorded in the receiving bounded context's inbound communication, so look for it there. Only when the receiver has no `CONTEXT.md` is the Relationship line here. Every message between two bounded contexts appears in both canvases, under the sender's outbound and the receiver's inbound communication, with the same name and kind.
+**Outbound communication.** One subsection per collaborator this bounded context sends messages to, with its messages labeled the same way. The relationship is recorded in the receiving bounded context's inbound communication, so look for it there. Only when the receiver has no `BOUNDED-CONTEXT.md` is the Relationship line here. Every message between two bounded contexts appears in both canvases, under the sender's outbound and the receiver's inbound communication, with the same name and kind.
 
 **Ubiquitous language.** One entry per term:
 
 - The term in bold on its own line.
-- A one or two sentence definition of what the thing is. Bold other terms only when they're defined in the same `CONTEXT.md`.
+- A one or two sentence definition of what the thing is. Bold other terms only when they're defined in the same `BOUNDED-CONTEXT.md`.
 - An "Avoid:" line with words not to use in its place, when there are any.
 
 **Business decisions.** The key business decisions the bounded context enforces, meaning rules the business chose and could have chosen differently. When a decision also has an ADR, the entry links to it.

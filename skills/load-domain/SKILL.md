@@ -1,6 +1,6 @@
 ---
 name: load-domain
-description: "Reads a project's domain model (DDD) from its bounded context canvases (CONTEXT.md), context map (CONTEXT-MAP.md) and ADRs in docs/adr, loads the canvases the conversation touches, and uses their ubiquitous language in replies and code. Only use when another skill explicitly tells you to run the load-domain skill. Don't load it on your own just because the conversation touches the domain or the repo has a CONTEXT.md."
+description: "Reads a project's domain model (DDD) from its bounded context canvases (BOUNDED-CONTEXT.md) and ADRs in docs/adr, loads the canvases the conversation touches, and uses their ubiquitous language in replies and code. Only use when another skill explicitly tells you to run the load-domain skill. Don't load it on your own just because the conversation touches the domain or the repo has a BOUNDED-CONTEXT.md."
 user-invocable: false
 ---
 
@@ -12,13 +12,13 @@ Before anything else, read [DOMAIN-MODEL.md](DOMAIN-MODEL.md). It defines the te
 
 ## Finding the model
 
-- **`CONTEXT-MAP.md` at the root.** Read it. Match the discussion against each bounded context's description and read the `CONTEXT.md` of every bounded context it touches. When the discussion moves to another bounded context later, load that one too. Each time you load one, name it in one line so the user can correct you.
-- **Only `CONTEXT.md` at the root.** Read it.
-- **Both at the root.** Treat `CONTEXT-MAP.md` as the one that holds, and say in one line that both exist.
-- **Neither at the root, but `CONTEXT.md` files in subfolders.** Find every `CONTEXT.md` in the repo, read each one's name and purpose, and use them the way you'd use the map's descriptions. Say in one line that there's no `CONTEXT-MAP.md` listing them.
-- **No model at all.** Say so in one line and go on without one.
+Find every `BOUNDED-CONTEXT.md` in the repo. Skip any inside a dependency folder like `node_modules` or `vendor`, which belongs to another project.
 
-[CONTEXT-MAP-FORMAT.md](CONTEXT-MAP-FORMAT.md) describes the map and [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md) the canvas. Read them before you rely on what a file says. When a Relationship line names a pattern, [CONTEXT-MAPPING.md](CONTEXT-MAPPING.md) says what it means.
+- **One canvas.** Read it.
+- **Several canvases.** Read each one's name and purpose. Match the discussion against the purposes and read the whole canvas of every bounded context it touches. When the discussion moves to another bounded context later, load that one too. Each time you load one, name it in one line so the user can correct you.
+- **No canvas at all.** Say so in one line and go on without one.
+
+[BOUNDED-CONTEXT-FORMAT.md](BOUNDED-CONTEXT-FORMAT.md) describes the canvas. Read it before you rely on what a file says. When a Relationship line names a pattern, [CONTEXT-MAPPING.md](CONTEXT-MAPPING.md) says what it means.
 
 ## Reading decisions
 
