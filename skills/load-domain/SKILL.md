@@ -8,7 +8,10 @@ user-invocable: false
 
 You read the project's domain model and work in its language.
 
-Before anything else, read [DOMAIN-MODEL.md](DOMAIN-MODEL.md). It defines the terms needed for reading the domain model.
+Before anything else, read these two files, whatever you find in the repo:
+
+- [DOMAIN-MODEL.md](DOMAIN-MODEL.md) defines the terms needed for reading the domain model and says where the model lives.
+- [BOUNDED-CONTEXT-FORMAT.md](BOUNDED-CONTEXT-FORMAT.md) is the canvas format, including the patterns a Relationship line names.
 
 ## Finding the model
 
@@ -17,8 +20,6 @@ Find every `BOUNDED-CONTEXT.md` in the repo. Skip any inside a dependency folder
 - **One canvas.** Read it.
 - **Several canvases.** Read each one's name and purpose. Match the discussion against the purposes and read the whole canvas of every bounded context it touches. When the discussion moves to another bounded context later, load that one too. Each time you load one, name it in one line so the user can correct you.
 - **No canvas at all.** Say so in one line and go on without one.
-
-[BOUNDED-CONTEXT-FORMAT.md](BOUNDED-CONTEXT-FORMAT.md) describes the canvas. Read it before you rely on what a file says. When a Relationship line names a pattern, [CONTEXT-MAPPING.md](CONTEXT-MAPPING.md) says what it means.
 
 ## Reading decisions
 

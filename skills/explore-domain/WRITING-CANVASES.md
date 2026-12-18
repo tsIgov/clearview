@@ -1,6 +1,6 @@
 # Writing canvases
 
-What may go into a canvas, on top of the format in the `load-domain` skill's [BOUNDED-CONTEXT-FORMAT.md](../load-domain/BOUNDED-CONTEXT-FORMAT.md).
+What may go into a canvas, on top of the canvas format.
 
 ## Terms
 
@@ -20,7 +20,7 @@ An assumption goes in only when the design would have to change if it turned out
 
 ## Open questions
 
-Only questions that pass the test in [BOUNDED-CONTEXT-FORMAT.md](../load-domain/BOUNDED-CONTEXT-FORMAT.md) go in. Other unsettled questions don't go here or anywhere else in the model. Remove a question once it's settled.
+Only questions that pass the test under **Open questions** in the canvas format go in. Other unsettled questions don't go here or anywhere else in the model. Remove a question once it's settled.
 
 ## Messages
 
@@ -28,7 +28,7 @@ Add, remove or rename a message in the sender's and the receiver's canvas at onc
 
 ## Relationships
 
-The patterns are defined in the `load-domain` skill's [CONTEXT-MAPPING.md](../load-domain/CONTEXT-MAPPING.md). A relationship has to pass these checks:
+The patterns are defined under **Relationship patterns** in the canvas format. A relationship has to pass these checks:
 
 - When both sides' patterns are recorded, they must agree with each other. A downstream can't be both conformist and behind an anticorruption layer. A shared kernel or partnership names both sides, not only one.
 - The patterns must agree with who shapes the messages. The side whose model defines a message is usually upstream of the side that has to accept it. When it isn't, ask why.

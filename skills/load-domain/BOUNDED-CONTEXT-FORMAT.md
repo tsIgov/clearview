@@ -126,7 +126,7 @@ An **open invoice** past its **due date**.
 
 **Inbound communication.** One subsection per collaborator that sends messages to this bounded context: another bounded context, a frontend, an external system, or users acting directly. Each has:
 
-- Relationship: which side is upstream and which is downstream, and the pattern each side takes, from [CONTEXT-MAPPING.md](CONTEXT-MAPPING.md). A mutual relationship names both sides and the pattern instead, like "Relationship: Ordering and Billing are partners." When the collaborator has no `BOUNDED-CONTEXT.md`, name its pattern only when it's known. For users acting directly, leave out the Relationship line.
+- Relationship: which side is upstream and which is downstream, and the pattern each side takes, from **Relationship patterns** below. A mutual relationship names both sides and the pattern instead, like "Relationship: Ordering and Billing are partners." When the collaborator has no `BOUNDED-CONTEXT.md`, name its pattern only when it's known. For users acting directly, leave out the Relationship line.
 - Messages: each one labeled as one of these kinds:
   - Command: asks the receiver to do something, and the receiver can refuse.
   - Query: asks for information and changes nothing.
@@ -147,6 +147,26 @@ An **open invoice** past its **due date**.
 **Verification metrics.** Signals the team can measure that show whether the bounded context's boundaries fit, so they can be revisited as the team learns. Take them from what's already measurable, like version control, the issue tracker, CI/CD or the live system. Good metrics count coupling across the boundary, such as the share of changes that also need a change in another bounded context, or how often a release has to be coordinated with another one.
 
 **Open questions.** Questions nobody can settle yet whose answer would be a key business decision, like "Can a customer dispute part of an invoice?"
+
+## Relationship patterns
+
+A relationship says how two collaborators' models and teams influence each other. In most relationships one side is upstream, meaning its model shapes what the other side has to work with, and the other is downstream. Each side takes a pattern.
+
+Patterns an upstream takes:
+
+- **Open host service.** The upstream offers a protocol that any downstream can use, instead of building a separate integration for each.
+- **Published language.** The data exchanged follows a documented format that both sides use, owned by neither side's internal model.
+
+Patterns a downstream takes:
+
+- **Conformist.** The downstream adopts the upstream's model as it is, with no translation.
+- **Anticorruption layer.** The downstream translates the upstream's model into its own at the boundary, so the upstream's terms don't leak in.
+
+Patterns both sides take together:
+
+- **Customer-supplier.** The upstream (supplier) plans its changes around the downstream's (customer's) needs, and the downstream has a say in what the upstream delivers. Unlike the two patterns below, it still has an upstream and a downstream.
+- **Shared kernel.** A piece of model that both sides own and change only by agreement. It's mutual and has no upstream.
+- **Partnership.** The two teams plan and release changes together, and each side fails if the other does. It's mutual and has no upstream.
 
 ## Reading the language
 
