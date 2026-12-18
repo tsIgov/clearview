@@ -16,6 +16,6 @@ The canvases sit in the repository in one of two layouts.
 
 **One bounded context.** `BOUNDED-CONTEXT.md` at the repository root holds its canvas.
 
-**Several bounded contexts.** Each one's `BOUNDED-CONTEXT.md` sits in the root folder of its code, possibly with a `docs` folder beside it for other documents that belong to that bounded context.
+**Several bounded contexts.** Each one's `BOUNDED-CONTEXT.md` sits in the root folder of its code.
 
 In both layouts, all ADRs live in `docs/adr/` at the root. Each ADR lists the bounded contexts it affects.

@@ -36,8 +36,8 @@ The patterns are defined in the `load-domain` skill's [CONTEXT-MAPPING.md](../lo
 
 ## Using the language
 
-Every business concept a canvas mentions needs a term, including in message names. When a concept has none, add the term in the same change if it passes the test under **Terms**. If it doesn't, reword the text without it.
+Every business concept a canvas mentions needs a term, including in message names and the actors named in the purpose. When a concept has none, add the term in the same change if it passes the test under **Terms**. If it doesn't, reword the text without it.
 
 ## Renaming
 
-When a bounded context or a term is renamed, update every heading, link and bolded mention of it in every canvas.
+When a bounded context or a term is renamed, update every heading, link and bolded mention of it in every canvas. Move a renamed term to its new alphabetical place in the ubiquitous language.

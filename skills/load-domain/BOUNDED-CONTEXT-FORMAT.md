@@ -1,6 +1,6 @@
 # BOUNDED-CONTEXT.md format
 
-A `BOUNDED-CONTEXT.md` holds one bounded context canvas, following the [ddd-crew bounded context canvas](https://github.com/ddd-crew/bounded-context-canvas).
+A `BOUNDED-CONTEXT.md` holds one bounded context canvas.
 
 Every `BOUNDED-CONTEXT.md` contains all sections below, in this order. A section that is only a heading has nothing settled yet.
 
@@ -9,7 +9,7 @@ Every `BOUNDED-CONTEXT.md` contains all sections below, in this order. A section
 
 ## Purpose
 
-Turns delivered **orders** into **invoices** and tracks whether **customers** have paid them.
+Turns delivered **orders** into **invoices** and tracks whether **customers** have paid them, so the business gets paid for what it delivers and the **finance team** can see who owes what.
 
 ## Strategic classification
 
@@ -53,9 +53,15 @@ A person or company that Billing sends **invoices** to and collects money from.
 
 Avoid: client
 
-**Order**
+**Due date**
 
-A purchase by a **customer** that Billing learns about from Ordering. Billing keeps only what it needs to invoice it.
+The last day a **customer** can pay an **invoice** on time.
+
+Avoid: deadline
+
+**Finance team**
+
+The people in the business who track what **customers** owe and collect payment.
 
 **Invoice**
 
@@ -63,15 +69,13 @@ A request for a **customer** to pay for one **order**.
 
 Avoid: bill, statement
 
-**Due date**
-
-The last day a **customer** can pay an **invoice** on time.
-
-Avoid: deadline
-
 **Open invoice**
 
 An **invoice** that's been issued and not yet paid.
+
+**Order**
+
+A purchase by a **customer** that Billing learns about from Ordering. Billing keeps only what it needs to invoice it.
 
 **Overdue invoice**
 
@@ -99,15 +103,26 @@ An **open invoice** past its **due date**.
 
 **Name.** The top heading is the bounded context's name. ADRs refer to the bounded context by this exact name in their `Contexts:` line.
 
-**Purpose.** What the bounded context does for the business, in a few sentences naming its main concepts and responsibilities. It's what a discussion is matched against to decide which canvases to load.
+**Purpose.** Why the bounded context exists and what it does, in a few sentences of business language with no technical details. Name its main concepts and responsibilities, and the key actors it provides value to. It's what a discussion is matched against to decide which canvases to load.
 
-**Strategic classification.** Three values:
+**Strategic classification.** Three values that say how the bounded context matters to the business:
 
-- Domain: core, supporting or generic.
-- Business model: revenue, engagement, compliance or cost reduction.
-- Evolution: genesis, custom built, product or commodity.
+- Domain, meaning how important it is to the business's success: core for a key strategic initiative, supporting for something necessary but not a differentiator, generic for a capability many businesses need.
+- Business model, meaning the role it plays in how the business works: revenue when people pay for it directly, engagement when users like it but don't pay for it, compliance when it protects the business's reputation and existence, cost reduction when it cuts the business's costs or effort.
+- Evolution, meaning how evolved the concept is, as on a Wardley map: genesis for a new, unexplored domain, custom built when companies build their own versions, product when off-the-shelf versions exist with differentiation, commodity when highly standardized versions exist.
 
-**Domain roles.** The roles the bounded context plays, like specification model, execution model, analysis, gateway or draft.
+**Domain roles.** The roles that describe how the bounded context behaves. Naming them shows when one bounded context has taken on responsibilities that belong apart. Pick from these, or name another role in a few words when none fits:
+
+- Specification model: produces a description of a job or request to be carried out.
+- Execution model: carries out or tracks a job.
+- Analysis model: monitors how jobs are carried out.
+- Approver: decides whether a request moves to the next step.
+- Enforcer: makes sure other bounded contexts carry out certain operations.
+- Interchange: translates between ubiquitous languages.
+- Gateway: sits at the edge of the system and handles communication in or out.
+- Bubble: puts a new, cleaner model in front of a legacy system while it's replaced.
+- Funnel: collects documents from several upstream bounded contexts and passes them on to one downstream in a standard format.
+- Engagement: provides features that keep users coming back.
 
 **Inbound communication.** One subsection per collaborator that sends messages to this bounded context: another bounded context, a frontend, an external system, or users acting directly. Each has:
 
@@ -119,7 +134,7 @@ An **open invoice** past its **due date**.
 
 **Outbound communication.** One subsection per collaborator this bounded context sends messages to, with its messages labeled the same way. The relationship is recorded in the receiving bounded context's inbound communication, so look for it there. Only when the receiver has no `BOUNDED-CONTEXT.md` is the Relationship line here. Every message between two bounded contexts appears in both canvases, under the sender's outbound and the receiver's inbound communication, with the same name and kind.
 
-**Ubiquitous language.** One entry per term:
+**Ubiquitous language.** One entry per term, sorted alphabetically by term:
 
 - The term in bold on its own line.
 - A one or two sentence definition of what the thing is. Bold other terms only when they're defined in the same `BOUNDED-CONTEXT.md`.
@@ -129,7 +144,7 @@ An **open invoice** past its **due date**.
 
 **Assumptions.** What the design takes as true without having verified it, where the design would have to change if it turned out wrong.
 
-**Verification metrics.** How you'd tell whether the bounded context's boundaries and design work.
+**Verification metrics.** Signals the team can measure that show whether the bounded context's boundaries fit, so they can be revisited as the team learns. Take them from what's already measurable, like version control, the issue tracker, CI/CD or the live system. Good metrics count coupling across the boundary, such as the share of changes that also need a change in another bounded context, or how often a release has to be coordinated with another one.
 
 **Open questions.** Questions nobody can settle yet whose answer would be a key business decision, like "Can a customer dispute part of an invoice?"
 

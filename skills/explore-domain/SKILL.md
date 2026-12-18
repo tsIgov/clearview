@@ -81,6 +81,7 @@ Check it against "Relationships" in [WRITING-CANVASES.md](WRITING-CANVASES.md), 
 - The purpose can only be stated as two unrelated jobs.
 - A group of terms and business decisions in a canvas never refers to the rest.
 - A new concept fits no existing bounded context's purpose.
+- One bounded context holds many of the important business decisions, and many other bounded contexts depend on it.
 
 These signs call for a merge or a removal:
 
