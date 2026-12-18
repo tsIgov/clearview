@@ -38,9 +38,14 @@ For the rest of the conversation, listen for anything that touches the model. Do
 
 **A term is vague or overloaded.** Words like "item", "status", "account" or "process" can mean several things, and generic words like "type" or "kind" fail the term test in [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md). This applies to what you'd write into the model as much as to what the user says. Propose a precise canonical term, either an existing one that fits or a new one with a definition and words to avoid.
 
+**A term's name doesn't fit its concept.** Before a term is added or renamed, whether the name comes from the user, the code or you, check that its word fits the concept, as the term test in [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md) describes. When it doesn't, name the members that don't fit and ask: "You call everyone you talk with a **Friend**, but would you call your landlord or a recruiter who messaged you once a friend?" The answer decides between two outcomes:
+
+- The word is wrong. Propose a few alternatives and say what each one implies, like **Contact** for anyone whose details you keep or **Acquaintance** for someone you know but not closely. Once the user picks one, the old word goes on its "Avoid:" line.
+- The word fits part of the concept, and that part matters to the domain. Then there are two concepts. Propose a broader term for the whole and keep the narrower word as its own term with its own definition.
+
 ### Concepts, rules and assumptions
 
-**Concepts are being related.** When the user says one concept contains, owns, creates or depends on another, or that a responsibility sits with one concept instead of another, stress-test it. Invent scenarios at the edges that force the user to say where one concept ends and the next begins:
+**A concept is introduced, changed or related.** When the user proposes a new concept, changes what an existing one means or does, says one concept contains, owns, creates or depends on another, or says that a responsibility sits with one concept instead of another, stress-test it. Concepts you find in code fall under **Something new belongs in the model** instead. Invent scenarios at the edges that force the user to say where one concept ends and the next begins:
 
 - none, one or many
 - part of a thing instead of all of it
@@ -48,6 +53,8 @@ For the rest of the conversation, listen for anything that touches the model. Do
 - a thing changing after another one refers to it
 
 For example: "A customer cancels one of three lines on an order that's already invoiced. Does the **Invoice** change, or does Billing issue something new?"
+
+Write each scenario in the ubiquitous language of the bounded context the concept belongs to. Ask only the scenarios whose answer could pass the two tests under **What counts as a rule or an assumption**, and leave out the ones whose answer would only be product or UX behavior.
 
 **Something contradicts a business decision.** A request, a plan or a statement goes against a business decision in the canvas, including code you're asked to write. Quote the decision and ask whether it still holds: "Your canvas says an invoice is issued only after its order is delivered, but this change issues it when the order is placed. Has that decision changed?" If it has, the canvas gets corrected, and the decision's ADR too if it has one. If it hasn't, the request has to change.
 
