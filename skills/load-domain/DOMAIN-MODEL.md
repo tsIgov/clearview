@@ -6,11 +6,11 @@ A **bounded context** is a boundary inside which one model applies and every ter
 
 The terms a bounded context defines are its **ubiquitous language**. A term from it means the same thing in conversation, in the canvas and in the code. When the code uses another word for a concept than the canvas does, one of them is wrong.
 
-A **bounded context canvas** describes one bounded context on one page: what it's for, how it's classified, which messages it exchanges with whom, its ubiquitous language, the business rules it enforces, what it assumes, and what's still open.
+A **bounded context canvas** describes one bounded context on one page: what it's for, how it's classified, which messages it exchanges with whom, its ubiquitous language, the business decisions it enforces, what it assumes, and what's still open.
 
-The **context map** shows every bounded context of the project and how they relate.
+The **context map** lists every bounded context of the project with a short description, so you can tell which canvases a discussion touches. The relationships between bounded contexts are in the canvases, not in the map.
 
-An **architecture decision record** (ADR) records one decision that's hard to reverse, why it was taken, and what was rejected.
+An **architecture decision record** (ADR) records one hard-to-reverse decision: what was chosen or rejected, why, and what the alternatives were.
 
 ## Where the model lives
 
@@ -19,7 +19,5 @@ The model sits in the repository in one of two layouts.
 **One bounded context.** `CONTEXT.md` at the repository root holds its canvas. ADRs live in `docs/adr/` at the root.
 
 **Several bounded contexts.** `CONTEXT-MAP.md` at the root lists every bounded context. Each one's `CONTEXT.md` sits in the root folder of its code, with a `docs` folder beside it holding its ADRs in `docs/adr/` and possibly other documents. ADRs for decisions that affect more than one bounded context live in `docs/adr/` at the root.
-
-`CONTEXT-MAP.md` doesn't hold the relationships between bounded contexts. Each relationship is written in the canvases of the two bounded contexts it connects.
 
 A `CONTEXT.md` and its `docs` folder always sit together.

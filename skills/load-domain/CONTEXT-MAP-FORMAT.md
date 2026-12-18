@@ -21,5 +21,5 @@ Turns delivered orders into invoices and tracks invoice payments and due dates.
 Each bounded context's section has:
 
 - Its name as the heading, the same one its `CONTEXT.md` uses.
-- A description of one to three sentences naming its main concepts and responsibilities. It's what you match the discussion against to decide which canvases to load, so keep it in step with the canvas's purpose section.
+- A description of one to three sentences naming its main concepts and responsibilities. It's what you match the discussion against to decide which canvases to load.
 - A link to its `CONTEXT.md`.
