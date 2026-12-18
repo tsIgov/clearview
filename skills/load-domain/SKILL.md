@@ -1,6 +1,6 @@
 ---
 name: load-domain
-description: "Reads a project's domain model (DDD) from its bounded context canvases (BOUNDED-CONTEXT.md) and ADRs in docs/adr, loads the canvases the conversation touches, and uses their ubiquitous language in replies and code. Only use when another skill explicitly tells you to run the load-domain skill. Don't load it on your own just because the conversation touches the domain or the repo has a BOUNDED-CONTEXT.md."
+description: "Finds a project's DDD bounded context canvases (BOUNDED-CONTEXT.md) and ADRs in docs/adr, loads the canvases the conversation touches, and uses their ubiquitous language in replies and code. Use when the repo has BOUNDED-CONTEXT.md files and the task touches what they describe, such as domain terms, relationships between bounded contexts or ADRs, before answering a question or writing code about them."
 user-invocable: false
 ---
 
