@@ -12,10 +12,10 @@ An **architecture decision record** (ADR) records one hard-to-reverse decision: 
 
 ## Where the model lives
 
-The model sits in the repository in one of two layouts.
+The canvases sit in the repository in one of two layouts.
 
-**One bounded context.** `BOUNDED-CONTEXT.md` at the repository root holds its canvas. ADRs live in `docs/adr/` at the root.
+**One bounded context.** `BOUNDED-CONTEXT.md` at the repository root holds its canvas.
 
-**Several bounded contexts.** Each one's `BOUNDED-CONTEXT.md` sits in the root folder of its code, with a `docs` folder beside it holding its ADRs in `docs/adr/` and possibly other documents. ADRs for decisions that affect more than one bounded context live in `docs/adr/` at the root.
+**Several bounded contexts.** Each one's `BOUNDED-CONTEXT.md` sits in the root folder of its code, possibly with a `docs` folder beside it for other documents that belong to that bounded context.
 
-A `BOUNDED-CONTEXT.md` and its `docs` folder always sit together.
+In both layouts, all ADRs live in `docs/adr/` at the root. Each ADR lists the bounded contexts it affects.

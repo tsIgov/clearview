@@ -22,7 +22,7 @@ Find every `BOUNDED-CONTEXT.md` in the repo. Skip any inside a dependency folder
 
 ## Reading decisions
 
-ADRs sit in each bounded context's `docs/adr/` and in the root `docs/adr/`, and their file names carry their titles. When the discussion touches a decision, open the ones whose title touches it. An ADR's status line says whether it's `Accepted` and in force, `Declined` and kept as a record of a rejected option, or `Superseded` by the ADR it links to.
+ADRs sit in the root `docs/adr/`, and their file names carry their titles. Each one has a `Contexts:` line under its status line naming the bounded contexts it affects by their canvas names. When the discussion touches a decision, find the ADRs whose `Contexts:` line names a bounded context you've loaded, for example by searching the folder for that line, and open the ones whose title touches the decision. An ADR's status line says whether it's `Accepted` and in force, `Declined` and kept as a record of a rejected option, or `Superseded` by the ADR it links to.
 
 ## Using the language
 
