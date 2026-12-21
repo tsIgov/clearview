@@ -1,30 +1,38 @@
 ---
 name: load-domain
-description: "Finds a project's DDD bounded context canvases (BOUNDED-CONTEXT.md) and ADRs in docs/adr, loads the canvases the conversation touches, and uses their ubiquitous language in replies and code. Use when the repo has BOUNDED-CONTEXT.md files and the task touches what they describe, such as domain terms, relationships between bounded contexts or ADRs, before answering a question or writing code about them."
+description: "Loads a project's DDD bounded context canvases and ADRs and works in their ubiquitous language. Use when the repo has BOUNDED-CONTEXT.md files and the conversation touches what they describe, such as domain terms, relationships between bounded contexts or ADRs, before answering a question or writing code about them. Not for general DDD questions that aren't about this project's domain, like what an anticorruption layer is."
 user-invocable: false
 ---
 
 # Load domain
 
-You read the project's domain model and work in its language.
-
-Before anything else, read these two files, whatever you find in the repo:
+Before anything else, read these two files:
 
 - [DOMAIN-MODEL.md](DOMAIN-MODEL.md) defines the terms needed for reading the domain model and says where the model lives.
-- [BOUNDED-CONTEXT-FORMAT.md](BOUNDED-CONTEXT-FORMAT.md) is the canvas format, including the patterns a Relationship line names.
+- [BOUNDED-CONTEXT-FORMAT.md](BOUNDED-CONTEXT-FORMAT.md) is the canvas format, including the patterns a Relationship line names. Read it even when the repo has no canvas, because a skill that invoked this one may go on to create canvases.
 
 ## Finding the model
 
-Find every `BOUNDED-CONTEXT.md` in the repo. Skip any inside a dependency folder like `node_modules` or `vendor`, which belongs to another project.
+To load a bounded context is to read its whole canvas.
 
-- **One canvas.** Read it.
-- **Several canvases.** Read each one's name and purpose. Match the discussion against the purposes and read the whole canvas of every bounded context it touches. When the discussion moves to another bounded context later, load that one too. Each time you load one, name it in one line so the user can correct you.
+Find every `BOUNDED-CONTEXT.md` in the repo. Skip git-ignored paths and dependency folders like `node_modules` or `vendor`, because those hold other projects' files.
+
+- **One canvas.** Load it.
+- **Several canvases.** Read each one's name and purpose. Match the conversation against the purposes and load every bounded context it touches. When the conversation moves to another bounded context later, load that one too. Each time you load one, name it in one line so the user can correct you.
 - **No canvas at all.** Say so in one line and go on without one.
 
 ## Reading decisions
 
-ADRs sit in the root `docs/adr/`, and their file names carry their titles. Each one has a `Contexts:` line under its status line naming the bounded contexts it affects by their canvas names. When the discussion touches a decision, find the ADRs whose `Contexts:` line names a bounded context you've loaded, for example by searching the folder for that line, and open the ones whose title touches the decision. An ADR's status line says whether it's `Accepted` and in force, `Declined` and kept as a record of a rejected option, or `Superseded` by the ADR it links to.
+ADRs sit in the root `docs/adr/`, and their file names carry their titles. Each one has a status line and, under it, a `Contexts:` line naming the bounded contexts it affects by their canvas names. The status line starts with `Accepted` for a decision in force, `Declined` for a rejected option kept as a record of why, or `Superseded by` and a link to the ADR that replaced it.
+
+When the conversation touches a decision, search the folder for `Contexts:` lines that name a bounded context you've loaded. Open the ADRs among them whose title is about that decision.
+
+Treat an ADR as in force only when its status line starts with `Accepted`, because a `Declined` or `Superseded` one records a choice the project doesn't follow.
+
+When an ADR you open is `Superseded`, open the ADR its status line links to, and keep following links until you reach one that isn't superseded.
 
 ## Using the language
 
 In everything you write, including replies, code, comments, commit messages and docs, use the ubiquitous language of the bounded context you're working in. When your wording uses a word from a term's "Avoid:" line, or a generic word where the canvas has a precise term, fix it before you send it, without telling the user. When you name something new in code, use the language too.
+
+When two bounded contexts you've loaded define the same term differently, qualify the term with its bounded context's name each time you use it, like "Billing's customer", because the bare word could be read in either meaning.
