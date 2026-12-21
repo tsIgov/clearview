@@ -64,9 +64,11 @@ Go through these cases in order and use only the first one that applies.
 3. **Postponed questions.** No question is ready, some are postponed, and you haven't offered them since the last question. Don't ask them directly, and don't add a question for this. Instead of a question, end your reply with one plain line asking whether to take them now, like "There are 2 postponed questions left. Want to go through them now?" If the user agrees, mark the postponed questions open. If not, the interview is over, as in case 4, and the postponed questions keep their status in case the interview picks up again later. Don't offer them again unless the user asks for them or a new question gets asked first, because repeating an offer the user just declined is nagging.
 4. **Done.** No question is ready, and there are no postponed questions left to offer. The interview is over. Instead of a question, end your reply with one line saying so, like "That's all my questions." Say this only once, on the turn the interview ends. On later turns, add nothing at the end of your reply until a new question enters the graph, because repeating it after unrelated work is just noise.
 
+When the user says they want to stop the interview, mark every open question postponed and end the interview as if they had declined the postponed questions in case 3. Instead of a question, end your reply with one line saying how many questions are postponed, like "Stopping here, with 4 questions postponed."
+
 When you ask a question again because the user turned down its suggestion, give a new suggestion.
 
-Before asking, check the question against what you already found this turn and against the environment, like a file, the codebase or a tool. Use small lookups, like reading one file or running one search. If either answers it, make the found answer the suggestion. Still ask the question, so the user can confirm or correct it.
+Before asking, check the question against what's already in context. If something there states the answer directly, mark the question answered instead of asking it. If it only suggests a likely answer, make that the suggestion and ask.
 
 ## How to ask
 
@@ -77,7 +79,7 @@ Put everything you need to say about a question inside its body, so the user can
 - why it's back, when you ask it again under its existing number, like that it wasn't answered yet or which suggestion the user turned down
 - that it comes first because a requested question depends on it, so the user doesn't think the request was ignored
 - what two conflicting answers were
-- where a suggestion found in the environment came from, like "`pnpm-lock.yaml` is in the repo root", so the user can judge how much to trust it
+- where a suggestion found in a file, a search or a tool came from, like "`pnpm-lock.yaml` is in the repo root", so the user can judge how much to trust it
 
 Ask in plain text, not with the `AskUserQuestion` tool. Its fixed choices don't let the user accept a suggestion with "yes", answer by number, or answer in their own words. If a question has choices, write them as plain text in the question body.
 
