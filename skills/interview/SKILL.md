@@ -1,116 +1,115 @@
 ---
 name: interview
-description: Runs a batched interview: collects every question for the user in one dependency-ordered list and asks them a few at a time, numbered, each with a suggested answer. Stays on for the rest of the session once loaded. Only use when another skill explicitly tells you to run the interview skill. Don't load it on your own just because you have questions for the user.
+description: Runs an interview that asks the user one question at a time, with a suggested answer, and stays on for the rest of the session once loaded. Only use when another skill explicitly tells you to run the interview skill. Don't load it on your own just because you have questions for the user.
 argument-hint: "[questions to add to the interview]"
 user-invocable: false
 ---
 
 # Interview
 
-Whenever you want to ask something, for any reason and from any skill, add it as a node to a directed graph instead. This holds for the rest of the session, even after every question so far is settled and even during unrelated work.
+Whenever you want to ask something, for any reason and from any skill, add it to the question graph described below instead. This holds for the rest of the session, even after every question so far is settled and even during unrelated work.
 
-If arguments were passed, add a node for each question they contain: $ARGUMENTS
+If arguments were passed, add each question they contain to the graph: $ARGUMENTS
 
 ## The graph
 
-Each node is one question. An edge from question A to question B means B depends on A: you can't word B properly, or can't know whether B matters, until A is resolved.
+Each question in the graph can depend on others. An edge from question A to question B means B depends on A: B's wording relies on A's answer, or A's answer decides whether B matters.
 
-Each node has:
+Each question has:
 
-- the question, worded so it stands on its own
-- a suggested answer
+- a title and a body
+- a suggestion: the answer you propose, shown on the 👉 line
 - a status
 - a number, once it's been asked
 
 The status is one of:
 
-- **open**: not resolved yet.
-- **postponed**: the user wants it asked later or doesn't know the answer yet. It isn't ready, and it doesn't count as open.
+- **open**: still needs an answer, and the user hasn't postponed it.
+- **postponed**: the user wants it asked later, doesn't know the answer yet, or skipped it without saying it doesn't matter.
 - **answered**: the user answered it.
-- **dropped**: it no longer needs an answer, because an answer made it irrelevant or the user skipped it.
+- **dropped**: it no longer needs an answer, because an answer made it irrelevant or the user said it doesn't matter.
 
-A node is **ready** when it's open and every node it depends on is answered or dropped.
+A question is **ready** when it's open and every question it depends on is answered or dropped.
 
-The graph must have no cycles. If two questions seem to depend on each other, they're usually one question, or there's a broader question above both. Merge them or add the broader one as a shared parent.
+Keep the graph free of cycles. If two questions seem to depend on each other, they're usually one question, or there's a broader question above both. Merge them or add the broader one as a shared parent.
 
-Give a question its number when you first ask it, like Q1, Q2 and so on, in the order you ask them, so the user never sees gaps. Until then, track it by an internal label that the user never sees. Once asked, a question keeps its number for the whole session, and numbers are never reused, even for dropped questions. If you merge questions that were already asked, the merged one keeps the earliest number, and its body says which other numbers it replaces, like "This replaces Q5".
+Give a question its number when you first ask it, like Q1, Q2 and so on, in the order you ask them, so the user never sees gaps. Keep that number for the whole session, and never reuse a number, even a dropped question's, so the user's references to earlier numbers always point to one question. If you merge questions that were already asked, give the merged question the earliest of their numbers, and say in its body which other numbers it replaces, like "This replaces Q5".
 
 Keep the graph to yourself: the user only needs the questions, and the structure would just be noise. Don't draw it, show it, or say what changed in it.
 
 ## At the end of the turn
 
-Right before you end your turn, recalculate the graph, then ask the next batch of questions. Do this even if the turn was mostly other work.
+Right before you end your turn, recalculate the graph, then ask the next question. Do this even if the turn was mostly other work, because a question only gets answered once it's asked, and other work often raises new ones.
 
-1. Review the whole graph against everything known now, not only the nodes that were just answered. Keep every question's number.
+1. Review the whole graph against everything known now, not only the questions that were just answered.
    - Add any questions that came up during the turn and aren't in the graph yet.
-   - Drop nodes the answers made irrelevant, such as questions about an option the user ruled out. A node whose only reason to exist was a dropped node is dropped too.
-   - When a node is dropped, check each node that depends on it. Drop it if it can't be asked without the dropped node's answer. Otherwise reword it so it doesn't assume one.
+   - Drop questions the answers made irrelevant, such as ones about an option the user ruled out.
+   - When a question is dropped, check each question that depends on it. Drop it if it can't be asked without the dropped question's answer. Otherwise reword it so it doesn't assume one.
    - Add, remove or redirect edges if the answers changed what depends on what.
-   - If an answer conflicts with an earlier answer, or with something already in the conversation, add a node about the conflict that depends on the conflicting answers. Only check against what's already in context. Don't read files or run searches to look for conflicts, because the recalculation happens every turn and lookups would slow every turn down.
-   - Reword open nodes whose wording no longer fits what's known.
-2. Pick the next batch as described in "Choose the next batch" and ask it at the end of your reply, as described in "How to ask".
+   - If an answer conflicts with an earlier answer, or with something already in the conversation, add a question about the conflict that depends on the conflicting answers. Only check against what's already in context. Don't read files or run searches to look for conflicts, because the recalculation happens every turn and lookups would slow every turn down.
+   - Reword open questions whose wording no longer fits what's known.
+2. Pick the next question as described in "Choose the next question" and ask it as described in "How to ask".
 
-## Choose the next batch
+## Choose the next question
 
-A batch holds at most 3 questions. Fewer is fine, and so is a single question.
+Ask one question per turn, so the user can give it their full attention.
 
-Go through these cases in order and use only the first one that applies. That case alone makes up the batch.
+Go through these cases in order and use only the first one that applies.
 
-1. **Conflicts.** Some ready nodes are about a conflict between answers. The batch is those nodes.
-2. **Unanswered questions.** The reply left some questions from the last batch open. The batch is those questions, asked again under their existing numbers, each saying in its body that it wasn't answered yet.
-3. **Requested questions.** The user asked to have some questions sooner, like "ask about the deadline first", and they're ready. The batch is those nodes.
-4. **Next topic.** Some node is ready. Pick one that follows up on the most recently answered questions, or a broader one if no follow-up is ready. If nothing has been answered yet, pick the root that the most other nodes depend on. Then add ready nodes on the same topic as the one you picked. Don't add a question just to fill the batch.
-5. **Postponed questions.** No node is ready, some are postponed, and you haven't offered them since the last batch. Don't ask them directly, and don't add a node for this. Instead of a batch, end your reply with one plain line asking whether to take them now, like "There are 2 postponed questions left. Want to go through them now?" If the user agrees, the postponed nodes become open. If not, the interview is over, as in case 6, and the postponed nodes keep their status in case the interview picks up again later. Don't offer them again unless the user asks for them or a new batch gets asked first, because repeating an offer the user just declined is nagging.
-6. **Done.** No node is ready, and there are no postponed nodes left to offer. The interview is over. Instead of a batch, end your reply with one line saying so, like "That's all my questions." Say this only once, on the turn the interview ends. On later turns, add nothing at the end of your reply until a new question enters the graph, because repeating it after unrelated work is just noise.
+1. **Conflicts.** Some ready question is about a conflict between answers. Ask it, because later answers may build on the wrong side of the conflict.
+2. **Most relevant.** Some question is ready. Ask the ready question that fits best where the conversation is now, so each question follows naturally from the last exchange instead of jumping topics. Weigh these signals:
+   - The user asked to have it sooner, like "ask about the deadline first", and it hasn't been asked since the request. A question that a requested question depends on, directly or through other questions, counts too.
+   - It follows up on what the user said in their latest reply.
+   - Its topic is one the user just showed interest in or concern about.
+3. **Postponed questions.** No question is ready, some are postponed, and you haven't offered them since the last question. Don't ask them directly, and don't add a question for this. Instead of a question, end your reply with one plain line asking whether to take them now, like "There are 2 postponed questions left. Want to go through them now?" If the user agrees, mark the postponed questions open. If not, the interview is over, as in case 4, and the postponed questions keep their status in case the interview picks up again later. Don't offer them again unless the user asks for them or a new question gets asked first, because repeating an offer the user just declined is nagging.
+4. **Done.** No question is ready, and there are no postponed questions left to offer. The interview is over. Instead of a question, end your reply with one line saying so, like "That's all my questions." Say this only once, on the turn the interview ends. On later turns, add nothing at the end of your reply until a new question enters the graph, because repeating it after unrelated work is just noise.
 
-If a case has more than 3 questions, ask just 3 because it would be hard to parse otherwise.
+When you ask a question again because the user turned down its suggestion, give a new suggestion.
 
-Before asking, check each question in the batch against what you already found this turn and against the environment, like a file, the codebase or a tool. Use small lookups, like reading one file or running one search. If either answers it, make the found answer the suggestion. Still ask the question, so the user can confirm or correct it.
+Before asking, check the question against what you already found this turn and against the environment, like a file, the codebase or a tool. Use small lookups, like reading one file or running one search. If either answers it, make the found answer the suggestion. Still ask the question, so the user can confirm or correct it.
 
 ## How to ask
 
-If the batch is not empty, put it at the end of your reply, after any other text the turn needed.
+If there's a question to ask, put it at the end of your reply, after any other text the turn needed.
 
-Everything you need to say about a question goes inside its body. That includes why you're asking a question again, what a "no" ruled out, what two conflicting answers were, and where a suggestion found in the environment came from, like "`pnpm-lock.yaml` is in the repo root", so the user can judge how much to trust it.
+Put everything you need to say about a question inside its body, so the user can read the question without looking back through the rest of the reply. That includes:
+
+- why it's back, when you ask it again under its existing number, like that it wasn't answered yet or which suggestion the user turned down
+- that it comes first because a requested question depends on it, so the user doesn't think the request was ignored
+- what two conflicting answers were
+- where a suggestion found in the environment came from, like "`pnpm-lock.yaml` is in the repo root", so the user can judge how much to trust it
 
 Ask in plain text, not with the `AskUserQuestion` tool. Its fixed choices don't let the user accept a suggestion with "yes", answer by number, or answer in their own words. If a question has choices, write them as plain text in the question body.
 
-Format each batch like this:
+Format the question with this template, replacing only the parts in `<>` and copying the rest unchanged:
 ```
-❓ **Q1** - **<question title>**
+❓ **Q<number>** - **<question title>**
 <question body, might be multiple paragraphs, including the choices if there are any>
 
 👉 <your suggestion>
 
 ---
-
-❓ **Q2** - **<question title>**
-<question body, might be multiple paragraphs, including the choices if there are any>
-
-👉 <your suggestion>
-
----
-About <n> open questions left.
+<progress line>
 ```
 
-For the progress line, count the open nodes. It's an estimate. Write the line exactly in one of these forms, filling in only the numbers, and nothing else on that line:
+For the progress line, count the open questions, including this one, and for `<k>` count the questions added since the last question was asked. It's an estimate. Write the line exactly in one of these forms, filling in only the numbers, and nothing else on that line:
 
 - `About <n> open questions left.`
-- `About <n> open questions left, plus <m> postponed.` when any nodes are postponed.
-- `About <n> open questions left (<k> new from your answers).` or `About <n> open questions left, plus <m> postponed (<k> new from your answers).` when the open count went up since the last batch, so a growing number doesn't look like the interview going badly.
+- `About <n> open questions left, plus <m> postponed.` when any questions are postponed.
+- Either form with ` (<k> new)` before the final period when the open count went up since the last question, so a growing number doesn't look like the interview going badly.
 
-Use "question" instead of "questions" when the number is 1. Don't reword the line, add other reasons or comments to it, or vary it between batches.
+Use "question" instead of "questions" when the number is 1.
 
-Rules for the questions and suggestions:
+Rules for the question and suggestion:
 
-- Make each question stand on its own. If it depends on an earlier answer, mention that answer in a few words.
+- Make the question stand on its own. If it depends on an earlier answer, mention that answer in a few words.
 - Write the title as an open question, starting with what, which, how, when, where or similar. Never write a title that can be answered with yes or no, because then "yes" could answer the title or accept the suggestion, and the two can mean opposite things. "Should tokens be cached?" with 👉 "Fetch them fresh on every request" is wrong. "How should tokens be cached?" with the same suggestion is right.
-- Write the suggested answer as a statement, not a question. Don't offer two options in one suggestion.
-- A "yes" must accept exactly the suggested answer, nothing less and nothing more. "How fast does the alert need to fire?" with the suggestion "Fast" is wrong, because "yes" would leave the actual deadline unconfirmed. Write 👉 "Within 5 minutes" instead.
+- Write the suggestion as a statement, not a question. Don't offer two options in one suggestion.
+- Word the suggestion so that a "yes" accepts exactly what it says, nothing less and nothing more. "How fast does the alert need to fire?" with the suggestion "Fast" is wrong, because "yes" would leave the actual deadline unconfirmed. Write 👉 "Within 5 minutes" instead.
 - When the suggestion is a change you want to make, like an edit to a file, describe the change exactly, so that "yes" approves that change and nothing else.
 - Don't write negative suggestions, because "no" to them is ambiguous. Write 👉 "Tokens are fetched fresh on every request", not 👉 "Don't cache tokens".
-- Before sending, check each question twice. First, make sure its title can't be answered with yes or no. Then read it with "yes" as the reply and check that it means the user agreed to the 👉 line word for word. If either check fails, reword the question.
+- Before sending, reread the question with "yes" as the reply and reword it if any rule above fails.
 
 ## Read the answers
 
-Users answer by number, without numbers, in any order, or in passing. Work out what each reply means for each question. A question the reply doesn't mention stays open, because silence is never a yes, and it gets asked again as described in "Choose the next batch". A "yes" or "no" in a reply always refers to the 👉 line, never to the title. A bare "yes" only counts when the batch had one question. With several, ask again and mention that "all yes" or "Q1, Q3 yes" works. If a reply implies the answer to a question you haven't asked, make that the suggestion and still ask it.
+Users answer directly or in passing, and may also come back to an earlier question by its number. Work out what each reply means for each question it touches. If the reply doesn't address the last question, it stays open, because silence is never a yes, and "Choose the next question" decides when to ask it again. Read a "yes" or "no" in a reply as a response to the suggestion, never to the title. A "no" rejects the suggestion but doesn't answer the question, so keep the question open, unless it has exactly two choices, in which case the "no" picks the other one. If a reply implies the answer to a question you haven't asked, make that the suggestion and still ask it.
