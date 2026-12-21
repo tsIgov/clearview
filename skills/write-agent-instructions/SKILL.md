@@ -1,9 +1,9 @@
 ---
-name: write-instructions
+name: write-agent-instructions
 description: "Sets the rules for text that an agent reads as instructions. Use when writing, editing or reviewing a skill, a skill's description, a CLAUDE.md file, an output style, a sub-agent prompt or a memory file, including when another skill, such as one for creating skills, drives the work. Not for READMEs, docs or code comments written for people."
 ---
 
-# Write instructions
+# Write agent instructions
 
 An instruction file is any text an agent reads as instructions: a skill, a skill's description, a CLAUDE.md file, an output style, a sub-agent prompt or a memory file. A body is an instruction file's text apart from its frontmatter. Apply these rules to every instruction file you write or edit, whatever the prompt asked for, because the agent that reads the file later can act only on what its text says.
 
