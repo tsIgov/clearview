@@ -6,6 +6,4 @@ Gather everything the README, the code and the conversation say about each canva
 
 Then create the files right away, and give each file every section heading from the canvas format. Write only what the sources settle. Sections with nothing settled stay as headings. When the sources don't settle a bounded context's name, use a provisional one taken from its code folder, like `Billing` for `src/billing/`.
 
-Show the user what you have created and ask them to confirm.
-
-Then ask about everything that's implied but unconfirmed, including any provisional name. Don't ask about anything the sources never mention, except each bounded context's name and purpose if they were not already settled.
+Show the user what you have created. In the same turn, ask about everything that's implied but unconfirmed, including any provisional name. Don't ask about anything the sources never mention, except each bounded context's name and purpose if they were not already settled.
