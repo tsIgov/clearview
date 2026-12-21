@@ -2,7 +2,7 @@
 
 Write an ADR only when all three of these are true:
 
-- The decision is hard to reverse. Reversing it later would cost something meaningful.
+- The decision is hard to reverse. Reversing it later would take more than one ordinary change, such as migrating data, changing other bounded contexts or breaking a published message.
 - It would surprise someone who wasn't part of the discussion. A future reader would wonder why it was done that way.
 - It's a real tradeoff. There were genuine alternatives, and this one was picked for a specific reason.
 
@@ -10,16 +10,16 @@ Each ADR is one file in the root `docs/adr/` folder, whichever bounded contexts 
 
 Name the file with a four-digit number followed by a slug of the title, like `0007-use-event-sourcing-for-invoices.md`. Take the next free number in the folder.
 
+Copy this template, replacing only the parts in `<>`:
+
 ```markdown
-# 0007 Use event sourcing for invoices
+# <number> <title>
 
-Status: Accepted
-Contexts: Billing
+Status: <status>
+Contexts: <bounded context>, <bounded context>
 
-Invoices change state several times between issue and payment, and the finance team needs to see every step for audits. ...
+<the decision as prose: what was decided, why, which options were rejected, and what it costs>
 ```
-
-The file has a title heading with the number and title, a status line, a contexts line, and the decision written as prose. The prose says what was decided, why, which options were rejected, and what the decision costs.
 
 The status is one of:
 

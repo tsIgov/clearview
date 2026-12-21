@@ -12,15 +12,15 @@ A term's word has to fit every member of its concept. List the kinds of things t
 
 ## Business decisions
 
-A rule is key when the business chose it and could have chosen differently, and a domain expert would recognize it as policy. Validation, data integrity checks and technical constraints don't go here or anywhere else in the model. Neither does how the app behaves: where something is shown, what a user can do on a screen, defaults, and which actions are available. Don't record rules that follow directly from a term's definition either, because the definition already says them. For example, leave out "An **invoice**'s amount is a positive number" (validation), "**Open invoices** are listed above paid ones" (app behavior) and "An **overdue invoice** is one past its **due date**" (follows from the definition).
+A rule is a key business decision when the business chose it and could have chosen differently, and a domain expert would recognize it as a policy. Validation, data integrity checks and technical constraints don't go here or anywhere else in the model. Neither does how the app behaves: where something is shown, what a user can do on a screen, defaults, and which actions are available. Don't record rules that follow directly from a term's definition either, because the definition already says them. For example, leave out "An **invoice**'s amount is a positive number" (validation), "**Open invoices** are listed above paid ones" (app behavior) and "An **overdue invoice** is one past its **due date**" (follows from the definition).
 
 ## Assumptions
 
-An assumption goes in only when the design would have to change if it turned out wrong. Assumptions whose failure would only touch implementation details don't go here or anywhere else in the model. Remove an assumption once it's confirmed or broken.
+An assumption goes in only when the design would have to change if it turned out wrong. Assumptions whose failure would only touch implementation details don't go here or anywhere else in the model.
 
 ## Open questions
 
-Only questions that pass the test under **Open questions** in the canvas format go in. Other unsettled questions don't go here or anywhere else in the model. Remove a question once it's settled.
+Only questions that pass the test under **Open questions** in the canvas format go in. Other unsettled questions don't go here or anywhere else in the model.
 
 ## Relationships
 
@@ -30,10 +30,6 @@ The patterns are defined under **Relationship patterns** in the canvas format. A
 - The patterns must agree with who shapes the messages. The side whose model defines a message is usually upstream of the side that has to accept it. When it isn't, ask why.
 - A conformist downstream uses the upstream's terms. If its canvas defines those concepts differently, something has to translate, which makes it an anticorruption layer. Ask which one it is.
 
-## Using the language
+## A term for every concept
 
 Every business concept a canvas mentions needs a term, including in message names and the actors named in the purpose. When a concept has none, add the term in the same change if it passes the test under **Terms**. If it doesn't, reword the text without it.
-
-## Renaming
-
-When a bounded context or a term is renamed, update every heading, link and bolded mention of it in every canvas. Move a renamed term to its new alphabetical place in the ubiquitous language.
