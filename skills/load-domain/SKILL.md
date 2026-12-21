@@ -23,13 +23,19 @@ Find every `BOUNDED-CONTEXT.md` in the repo. Skip git-ignored paths and dependen
 
 ## Reading decisions
 
-ADRs sit in the root `docs/adr/`, and their file names carry their titles. Each one has a status line and, under it, a `Contexts:` line naming the bounded contexts it affects by their canvas names. The status line starts with `Accepted` for a decision in force, `Declined` for a rejected option kept as a record of why, or `Superseded by` and a link to the ADR that replaced it.
+ADRs sit in the root `docs/adr/` in the MADR format, and their file names carry their titles. Each one's YAML frontmatter has a `status`, a `date` and a one-line `contexts` list naming the bounded contexts it affects by their canvas names, like `contexts: [Billing, Ordering]`. The status is one of:
 
-When the conversation touches a decision, search the folder for `Contexts:` lines that name a bounded context you've loaded. Open the ADRs among them whose title is about that decision.
+- `proposed` for a decision not yet settled.
+- `accepted` for a decision in force.
+- `rejected` for a proposal, named in the title, that was turned down. Its "Decision Outcome" names what the project kept instead.
+- `deprecated` for a decision that no longer applies and that nothing replaced.
+- `superseded by` and a link to the ADR that replaced it.
 
-Treat an ADR as in force only when its status line starts with `Accepted`, because a `Declined` or `Superseded` one records a choice the project doesn't follow.
+When the conversation touches a decision, search the folder for `contexts:` lines that name a bounded context you've loaded. Open the ADRs among them whose title is about that decision.
 
-When an ADR you open is `Superseded`, open the ADR its status line links to, and keep following links until you reach one that isn't superseded.
+Treat an ADR as in force only when its status is `accepted`, because every other status records a choice the project doesn't follow.
+
+When an ADR you open is superseded, open the ADR its status links to, and keep following links until you reach one that isn't superseded.
 
 ## Using the language
 
