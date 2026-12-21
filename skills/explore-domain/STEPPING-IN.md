@@ -40,9 +40,9 @@ Write each scenario in the ubiquitous language of the bounded context the concep
 
 ### Decisions
 
-**Something contradicts an ADR.** Check the ADRs that touch the topic against their full text. Name the ADR, quote its reason and ask whether it still holds. If it doesn't, propose a new ADR that supersedes it. Taking an option a declined ADR rejected reopens that decision the same way. If it still holds, ask how the request should change to fit it.
+**Something contradicts an ADR.** Check the ADRs that touch the topic against their full text. Name the ADR, quote its reason and ask whether it still holds. If it doesn't, propose a new ADR that supersedes it, or, when no new decision replaces it, propose setting its status to `deprecated`. Taking the proposal a rejected ADR turned down reopens that decision the same way. If it still holds, ask how the request should change to fit it.
 
-**A decision needs an ADR.** You and the user settle something that meets the three conditions in [ADR-FORMAT.md](ADR-FORMAT.md). Propose recording it as an ADR with status `Accepted`, and name the options it rejects and why, so the user can correct them before you write it.
+**A decision needs an ADR.** You and the user settle something that meets the three conditions in [ADR-FORMAT.md](ADR-FORMAT.md). Propose recording it as an ADR with status `accepted`, and name the options it rejects and why, so the user can correct them before you write it. When the user wants a decision written down before it's settled, write it with status `proposed`.
 
 ### Bounded contexts
 
@@ -76,7 +76,7 @@ When you see one, name it with its evidence, like the two meanings of the term, 
 - For a merge: the name and purpose of the result, and how terms that differ between the two get resolved.
 - For a removal: where its terms, business decisions and messages go, or that they're dropped.
 
-Once the user agrees, carry it out following [CHANGING-CONTEXTS.md](CHANGING-CONTEXTS.md). If the user declines, don't propose the same change again this session unless a new sign appears. If the decision not to change meets the three conditions in [ADR-FORMAT.md](ADR-FORMAT.md), propose recording it as an ADR with status `Declined`.
+Once the user agrees, carry it out following [CHANGING-CONTEXTS.md](CHANGING-CONTEXTS.md). If the user declines, don't propose the same change again this session unless a new sign appears. If the decision not to change meets the three conditions in [ADR-FORMAT.md](ADR-FORMAT.md), propose recording it as an ADR with status `rejected`.
 
 ### Code
 

@@ -101,7 +101,7 @@ An **open invoice** past its **due date**.
 
 ## Sections
 
-**Name.** The top heading is the bounded context's name. ADRs refer to the bounded context by this exact name in their `Contexts:` line.
+**Name.** The top heading is the bounded context's name. ADRs refer to the bounded context by this exact name in their `contexts` list.
 
 **Purpose.** Why the bounded context exists and what it does, in a few sentences of business language with no technical details. Name its main concepts and responsibilities, and the key actors it provides value to. It's what a discussion is matched against to decide which canvases to load.
 
