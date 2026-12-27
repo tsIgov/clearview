@@ -1,11 +1,5 @@
 # ADR format
 
-Write an ADR only when all three of these are true:
-
-- The decision is hard to reverse. Reversing it later would take more than one ordinary change, such as migrating data, changing other bounded contexts or breaking a published message.
-- It would surprise someone who wasn't part of the discussion. A future reader would wonder why it was done that way.
-- It's a real tradeoff. There were genuine alternatives, and this one was picked for a specific reason.
-
 Each ADR is one file in the root `docs/adr/` folder, whichever bounded contexts it affects.
 
 Name the file with a four-digit number followed by a slug of the title, like `0007-use-event-sourcing-for-invoices.md`. Take the next free number in the folder.
@@ -50,7 +44,7 @@ Chosen option: "<option>", because <the reason it was chosen>.
 * Bad, because <argument>
 ```
 
-Write the title as the solution to the problem, like "Use event sourcing for invoices", because the file name carries the title and "Reading ADRs" in SKILL.md picks which ones to open by it.
+Write the title as the solution to the problem, like "Use event sourcing for invoices", because the file name carries the title, so a reader scanning the folder sees what each ADR decided.
 
 List every option that was genuinely considered, the chosen one included. Give each one a `###` subsection under "Pros and Cons of the Options", with as many bullets of each kind as there are arguments, so a reader can see why each rejected option lost. Leave out a kind of bullet that has no argument.
 
@@ -58,7 +52,7 @@ Set the date to today whenever you write the ADR or change its status or its `co
 
 ## Contexts
 
-The `contexts` list names every bounded context the decision affects, like `contexts: [Billing, Ordering]`. Keep it on one line, because "Reading ADRs" in SKILL.md finds them by searching for that line. Use each bounded context's name exactly as its canvas's top heading gives it, and put it in double quotes if it contains a comma, colon or bracket, so the frontmatter still parses. Write the list even when the project has only one bounded context, so nothing needs filling in when a second one appears.
+The `contexts` list names every bounded context the decision affects, like `contexts: [Billing, Ordering]`. Keep it on one line, because the `load-adrs` skill finds them by searching for that line. Use each bounded context's name exactly as its canvas's top heading gives it, and put it in double quotes if it contains a comma, colon or bracket, so the frontmatter still parses. Write the list even when the project has only one bounded context, so nothing needs filling in when a second one appears.
 
 ## Status
 

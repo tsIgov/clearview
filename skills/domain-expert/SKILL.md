@@ -6,14 +6,11 @@ user-invocable: false
 
 # Domain expert
 
-The skill that invokes this one loads `clearview:load-domain`, which defines the terms this skill uses.
+Do all three steps in the same turn.
 
-## Starting
-
-Do both steps in the same turn.
-
-1. Read [STEPPING-IN.md](STEPPING-IN.md), [CONTEXT-SIGNS.md](CONTEXT-SIGNS.md) and [WHAT-BELONGS.md](WHAT-BELONGS.md). STEPPING-IN says when and how you step in, CONTEXT-SIGNS lists the signs that one of its situations checks for, and WHAT-BELONGS holds the tests its checks apply. All three apply for the rest of the session.
-2. If `load-domain` found no canvas, read [CREATING-THE-MODEL.md](CREATING-THE-MODEL.md) and create the model right away as it describes, so the discussion has a model to work against.
+1. If the `clearview:load-domain` skill isn't loaded in this session, invoke it with the Skill tool, because the steps below and the files they name work against the canvases it finds.
+2. Read [STEPPING-IN.md](STEPPING-IN.md), [CONTEXT-SIGNS.md](CONTEXT-SIGNS.md) and [WHAT-BELONGS.md](WHAT-BELONGS.md). STEPPING-IN says when and how you step in, CONTEXT-SIGNS lists the signs that one of its situations checks for, and WHAT-BELONGS holds the tests its checks apply. All three apply for the rest of the session.
+3. If `load-domain` found no canvas, read [CREATING-THE-MODEL.md](CREATING-THE-MODEL.md) and create the model right away as it describes, so the discussion has a model to work against.
 
 ## Writing to the model
 
