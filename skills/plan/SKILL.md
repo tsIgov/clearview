@@ -17,11 +17,13 @@ Treat every gap in what the user has said about the subject as a question instea
 
 ## Start
 
-Invoke these three skills with the Skill tool in the same turn, in this order, without waiting for answers between them, so that the first question already goes through the facilitator and uses the domain's terms:
+Invoke these skills with the Skill tool in the same turn, in this order, without waiting for answers between them, so that the first question already goes through the facilitator and uses the domain's terms:
 
-1. `clearview:load-domain`
+1. `clearview:load-domain`, which finds the domain model and loads the canvases the discussion touches
 2. `clearview:facilitator`
-3. `clearview:product-manager`, passing this skill's arguments as its arguments: $ARGUMENTS
+3. `clearview:record-decision`, with no argument, so decisions that need an ADR get recorded for the rest of the session
+4. `clearview:domain-expert`, which creates the domain model when there's none and keeps it up to date as the discussion goes
+5. `clearview:product-manager`, passing this skill's arguments as its arguments: $ARGUMENTS
 
 ## Keep the spec
 

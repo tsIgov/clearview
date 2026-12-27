@@ -50,15 +50,15 @@ Chosen option: "<option>", because <the reason it was chosen>.
 * Bad, because <argument>
 ```
 
-Write the title as the solution to the problem, like "Use event sourcing for invoices", because the file name carries the title and `load-domain` picks which ADRs to open by it.
+Write the title as the solution to the problem, like "Use event sourcing for invoices", because the file name carries the title and "Reading ADRs" in SKILL.md picks which ones to open by it.
 
 List every option that was genuinely considered, the chosen one included. Give each one a `###` subsection under "Pros and Cons of the Options", with as many bullets of each kind as there are arguments, so a reader can see why each rejected option lost. Leave out a kind of bullet that has no argument.
 
-Set the date to today whenever you write the ADR or change its status, because MADR's date records the last update.
+Set the date to today whenever you write the ADR or change its status or its `contexts` list, because MADR's date records the last update.
 
 ## Contexts
 
-The `contexts` list names every bounded context the decision affects, like `contexts: [Billing, Ordering]`. Keep it on one line, because `load-domain` finds ADRs by searching for that line. Use each bounded context's name exactly as its canvas's top heading gives it, and put it in double quotes if it contains a comma, colon or bracket, so the frontmatter still parses. Write the list even when the project has only one bounded context, so nothing needs filling in when a second one appears.
+The `contexts` list names every bounded context the decision affects, like `contexts: [Billing, Ordering]`. Keep it on one line, because "Reading ADRs" in SKILL.md finds them by searching for that line. Use each bounded context's name exactly as its canvas's top heading gives it, and put it in double quotes if it contains a comma, colon or bracket, so the frontmatter still parses. Write the list even when the project has only one bounded context, so nothing needs filling in when a second one appears.
 
 ## Status
 

@@ -101,7 +101,7 @@ An **open invoice** past its **due date**.
 
 ## Sections
 
-**Name.** The top heading is the bounded context's name. ADRs refer to the bounded context by this exact name in their `contexts` list.
+**Name.** The top heading is the bounded context's name.
 
 **Purpose.** Why the bounded context exists and what it does, in a few sentences of business language with no technical details. Name its main concepts and responsibilities, and the key actors it provides value to. It's what a discussion is matched against to decide which canvases to load.
 
@@ -140,7 +140,7 @@ An **open invoice** past its **due date**.
 - A one or two sentence definition of what the thing is. Bold other terms only when they're defined in the same `BOUNDED-CONTEXT.md`.
 - An "Avoid:" line with words not to use in its place, when there are any.
 
-**Business decisions.** The key business decisions the bounded context enforces, meaning rules the business chose and could have chosen differently. When a decision also has an ADR, the entry links to it with the path relative to the canvas, like `../../docs/adr/0007-use-event-sourcing-for-invoices.md` from `src/billing/`.
+**Business decisions.** The key business decisions the bounded context enforces, meaning rules the business chose and could have chosen differently.
 
 **Assumptions.** What the design takes as true without having verified it, where the design would have to change if it turned out wrong.
 

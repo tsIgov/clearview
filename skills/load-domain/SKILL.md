@@ -1,6 +1,6 @@
 ---
 name: load-domain
-description: "Loads a project's DDD bounded context canvases and ADRs and works in their ubiquitous language. Use when the repo has BOUNDED-CONTEXT.md files and the conversation touches what they describe, such as domain terms, relationships between bounded contexts or ADRs, before answering a question or writing code about them. Not for general DDD questions that aren't about this project's domain, like what an anticorruption layer is."
+description: "Loads a project's DDD bounded context canvases and works in their ubiquitous language. Use when the repo has BOUNDED-CONTEXT.md files and the conversation touches what they describe, such as domain terms, relationships between bounded contexts or business decisions, before answering a question or writing code about them. Not for general DDD questions that aren't about this project's domain, like what an anticorruption layer is."
 user-invocable: false
 ---
 
@@ -20,22 +20,6 @@ Find every `BOUNDED-CONTEXT.md` in the repo. Skip git-ignored paths and dependen
 - **One canvas.** Load it.
 - **Several canvases.** Read each one's name and purpose. Match the conversation against the purposes and load every bounded context it touches. When the conversation moves to another bounded context later, load that one too. Each time you load one, name it in one line so the user can correct you.
 - **No canvas at all.** Say so in one line and go on without one.
-
-## Reading decisions
-
-ADRs sit in the root `docs/adr/` in the MADR format, and their file names carry their titles. Each one's YAML frontmatter has a `status`, a `date` and a one-line `contexts` list naming the bounded contexts it affects by their canvas names, like `contexts: [Billing, Ordering]`. The status is one of:
-
-- `proposed` for a decision not yet settled.
-- `accepted` for a decision in force.
-- `rejected` for a proposal, named in the title, that was turned down. Its "Decision Outcome" names what the project kept instead.
-- `deprecated` for a decision that no longer applies and that nothing replaced.
-- `superseded by` and a link to the ADR that replaced it.
-
-When the conversation touches a decision, search the folder for `contexts:` lines that name a bounded context you've loaded. Open the ADRs among them whose title is about that decision.
-
-Treat an ADR as in force only when its status is `accepted`, because every other status records a choice the project doesn't follow.
-
-When an ADR you open is superseded, open the ADR its status links to, and keep following links until you reach one that isn't superseded.
 
 ## Using the language
 

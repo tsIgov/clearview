@@ -8,8 +8,6 @@ The terms a bounded context defines are its **ubiquitous language**. A term from
 
 A **bounded context canvas** describes one bounded context on one page: what it's for, how it's classified, which messages it exchanges with whom, its ubiquitous language, the business decisions it enforces, what it assumes, and what's still open.
 
-An **architecture decision record** (ADR) records one hard-to-reverse decision: what was chosen or rejected, why, and what the alternatives were.
-
 ## Where the model lives
 
 The canvases sit in the repository in one of two layouts.
@@ -17,5 +15,3 @@ The canvases sit in the repository in one of two layouts.
 **One bounded context.** `BOUNDED-CONTEXT.md` at the repository root holds its canvas.
 
 **Several bounded contexts.** Each one's `BOUNDED-CONTEXT.md` sits in the root folder of its code.
-
-In both layouts, all ADRs live in `docs/adr/` at the root. Each ADR lists the bounded contexts it affects.
