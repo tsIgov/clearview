@@ -121,4 +121,4 @@ When the spec has markers, run the `clearview:facilitator` skill unless it's alr
 
 After each answer, replace its marker in the spec with the answer and update the checklist, so an interrupted session loses no answers. For a postponed or dropped question, leave its marker in the spec.
 
-When the interview ends, check the spec against the checklist again, and reply with the checklist's result and each marker still in the spec. Name `/clearview:clarify-spec` as the next step when a marker is left, and `/clearview:write-plan` otherwise.
+When the facilitator says no questions are left, check the spec against the checklist again, and reply with the checklist's result and each marker still in the spec. Name `/clearview:clarify-spec` as the next step when a marker is left, and `/clearview:write-plan` otherwise.

@@ -21,7 +21,7 @@ Clearview takes a feature from idea to code with the templates of [Spec Kit](htt
 | `/clearview:write-tasks` | `tasks.md`, the plan as numbered tasks grouped by user story | [`tasks-template.md`](https://github.com/github/spec-kit/blob/main/templates/tasks-template.md) |
 | `/clearview:implement-tasks` | the code, checking off each task in `tasks.md` | |
 
-The usual order is `contemplate`, then `write-spec`, `clarify-spec`, `write-plan`, `write-tasks` and `implement-tasks`. `write-constitution` runs once per project and again whenever its rules change.
+The usual order is `write-spec`, `clarify-spec`, `write-plan`, `write-tasks` and `implement-tasks`. `write-constitution` runs once per project and again whenever its rules change.
 
 ## Local development
 

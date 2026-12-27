@@ -9,15 +9,16 @@ disable-model-invocation: true
 
 ## Starting
 
-Do all four steps in the same turn. Don't wait for answers to anything a step asks before going on to the next one.
+Do all five steps in the same turn. Don't wait for answers to anything a step asks before going on to the next one.
 
 1. Invoke the `clearview:load-domain` skill with the Skill tool. It finds the model, loads the canvases the conversation touches and defines the terms this skill uses.
-2. Read [STEPPING-IN.md](STEPPING-IN.md). It says when and how you step in, and it applies for the rest of the session.
-3. Fix what `load-domain` found:
+2. Invoke the `clearview:facilitator` skill with the Skill tool, so every question the later steps raise goes through it.
+3. Read [STEPPING-IN.md](STEPPING-IN.md). It says when and how you step in, and it applies for the rest of the session.
+4. Fix what `load-domain` found:
    - **No model at all.** Create the model from what you can infer, right away, following [CREATING-THE-MODEL.md](CREATING-THE-MODEL.md).
    - **A `BOUNDED-CONTEXT.md` at the root alongside others in subfolders.** Point it out once and propose moving it into its bounded context's code folder, following [CHANGING-CONTEXTS.md](CHANGING-CONTEXTS.md).
    - **A `BOUNDED-CONTEXT.md` that doesn't follow the canvas format.** Point it out once and propose converting it, keeping all of its content.
-4. Invoke the `clearview:contemplate` skill with the Skill tool, passing the idea as its argument: $ARGUMENTS
+5. Invoke the `clearview:product-manager` skill with the Skill tool, passing the idea as its argument: $ARGUMENTS
 
 ## Writing to the model
 

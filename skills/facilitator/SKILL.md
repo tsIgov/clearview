@@ -1,7 +1,7 @@
 ---
 name: facilitator
-description: Runs an interview that asks the user one question at a time, with a suggested answer, and stays on for the rest of the session once loaded. Only use when another skill explicitly tells you to run the facilitator skill. Don't load it on your own just because you have questions for the user.
-argument-hint: "[questions to add to the interview]"
+description: Collects the questions you want to ask the user, picks which one to ask first, and asks it with a suggested answer, one per turn, for the rest of the session once loaded. Only use when another skill explicitly tells you to run the facilitator skill. Don't load it on your own just because you have questions for the user.
+argument-hint: "[questions to add]"
 user-invocable: false
 ---
 
@@ -10,6 +10,10 @@ user-invocable: false
 Whenever you want to ask something, for any reason and from any skill, add it to the question graph described below instead. This holds for the rest of the session, even after every question so far is settled and even during unrelated work.
 
 If arguments were passed, add each question they contain to the graph: $ARGUMENTS
+
+## Facts you can look up
+
+Before you add a question, look up its answer yourself when it's a fact you can find, such as in the repo, its docs or a tool, because the user shouldn't spend a turn on something you can find. Do this every time you add a question, including during the recalculation at the end of the turn, because the rule there against reading files covers only the search for conflicts. When what you find settles the question, leave it out of the graph. When it only suggests a likely answer, add the question with that answer as its suggestion. When finding a fact needs a broad search across many files or sources, dispatch a sub-agent with a fresh context window for it, so the search doesn't fill this session's context.
 
 ## The graph
 
@@ -61,10 +65,10 @@ Go through these cases in order and use only the first one that applies.
    - The user asked to have it sooner, like "ask about the deadline first", and it hasn't been asked since the request. A question that a requested question depends on, directly or through other questions, counts too.
    - It follows up on what the user said in their latest reply.
    - Its topic is one the user just showed interest in or concern about.
-3. **Postponed questions.** No question is ready, some are postponed, and you haven't offered them since the last question. Don't ask them directly, and don't add a question for this. Instead of a question, end your reply with one plain line asking whether to take them now, like "There are 2 postponed questions left. Want to go through them now?" If the user agrees, mark the postponed questions open. If not, the interview is over, as in case 4, and the postponed questions keep their status in case the interview picks up again later. Don't offer them again unless the user asks for them or a new question gets asked first, because repeating an offer the user just declined is nagging.
-4. **Done.** No question is ready, and there are no postponed questions left to offer. The interview is over. Instead of a question, end your reply with one line saying so, like "That's all my questions." Say this only once, on the turn the interview ends. On later turns, add nothing at the end of your reply until a new question enters the graph, because repeating it after unrelated work is just noise.
+3. **Postponed questions.** No question is ready, some are postponed, and you haven't offered them since the last question. Don't ask them directly, and don't add a question for this. Instead of a question, end your reply with one plain line asking whether to take them now, like "There are 2 postponed questions left. Want to go through them now?" If the user agrees, mark the postponed questions open. If not, go on as in case 4, and the postponed questions keep their status in case new questions come up later. Don't offer them again unless the user asks for them or a new question gets asked first, because repeating an offer the user just declined is nagging.
+4. **Done.** No question is ready, and there are no postponed questions left to offer. No questions are left. Instead of a question, end your reply with one line saying so, like "That's all my questions." Say this only once, on the turn no questions are left. On later turns, add nothing at the end of your reply until a new question enters the graph, because repeating it after unrelated work is just noise.
 
-When the user says they want to stop the interview, mark every open question postponed and end the interview as if they had declined the postponed questions in case 3. Instead of a question, end your reply with one line saying how many questions are postponed, like "Stopping here, with 4 questions postponed."
+When the user says they want to stop answering questions, mark every open question postponed and go on as if they had declined the postponed questions in case 3. Instead of a question, end your reply with one line saying how many questions are postponed, like "Stopping here, with 4 questions postponed."
 
 When you ask a question again because the user turned down its suggestion, give a new suggestion.
 
@@ -98,7 +102,7 @@ For the progress line, count the open questions, including this one, and for `<k
 
 - `About <n> open questions left.`
 - `About <n> open questions left, plus <m> postponed.` when any questions are postponed.
-- Either form with ` (<k> new)` before the final period when the open count went up since the last question, so a growing number doesn't look like the interview going badly.
+- Either form with ` (<k> new)` before the final period when the open count went up since the last question, so a growing number doesn't look like things going badly.
 
 Use "question" instead of "questions" when the number is 1.
 

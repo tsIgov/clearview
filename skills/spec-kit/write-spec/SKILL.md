@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 A spec is a feature specification that follows [SPEC-TEMPLATE.md](SPEC-TEMPLATE.md). A fresh agent that has never seen this conversation will implement the feature from the spec alone, so everything it needs to know about what to build has to be in the spec.
 
-A gap is anything the spec needs that the conversation and the sources below don't settle, such as a missing acceptance criterion, an edge case nobody discussed, or a question that was left open or postponed in an interview.
+A gap is anything the spec needs that the conversation and the sources below don't settle, such as a missing acceptance criterion, an edge case nobody discussed, or a question that was left unanswered or postponed.
 
 Write the spec without asking the user anything, because the user starts this skill to get a spec, not more questions.
 
@@ -21,7 +21,7 @@ For example, an argument might narrow the spec to part of the feature or give th
 
 ## Gather what was decided
 
-Read the whole conversation for decisions about the feature. It's usually a `clearview:contemplate` interview, but treat any discussion of the feature the same way.
+Read the whole conversation for decisions about the feature. It's usually a `clearview:product-manager` interview, but treat any discussion of the feature the same way.
 
 When a decision changed during the conversation, use only the latest answer, so the spec shows the final state.
 

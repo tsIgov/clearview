@@ -34,7 +34,7 @@ Run this check on the spec you're writing, because you wrote the draft knowing t
 1. Dispatch a sub-agent with a fresh context window that can read the repo but not edit it. Give it the prompt from [GAP-CHECK-PROMPT.md](GAP-CHECK-PROMPT.md) with the spec's full text filled in, read from the file as it is now, and nothing else from this conversation, because the check only works when the sub-agent knows exactly what the implementer will know.
 2. Sort each gap it reports, and each `[NEEDS CLARIFICATION]` marker left in the spec:
    - When the code or the domain model answers it directly, write the answer into the spec.
-   - When the user would want a say in it, add it to the interview as a question, and write the answer into the spec once it's answered.
+   - When the user would want a say in it, ask the user about it, and write the answer into the spec once it's answered.
    - Otherwise, leave it out of the spec, because the implementer will decide it.
 3. Once every question from step 2 is answered, run the check again on the revised spec.
 
@@ -42,4 +42,4 @@ Stop when a check reports no gap that needs the user. Run at most three checks p
 
 ## Finishing
 
-When the last check is sorted, no `[NEEDS CLARIFICATION]` marker is left and the interview has no open questions about the spec, end your reply with the spec's path and one line saying the path is what to hand to the implementer.
+When the last check is sorted, no `[NEEDS CLARIFICATION]` marker is left and no question about the spec is waiting for the user's answer, end your reply with the spec's path and one line saying the path is what to hand to the implementer.

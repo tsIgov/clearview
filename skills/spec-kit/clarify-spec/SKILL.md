@@ -65,4 +65,4 @@ For a postponed or dropped question, leave its marker in the spec.
 
 ## Report
 
-When the interview ends, reply with the spec's path, how many open points the session settled, and each marker still in the spec with the section it's in.
+When the facilitator says no questions are left, reply with the spec's path, how many open points the session settled, and each marker still in the spec with the section it's in.
