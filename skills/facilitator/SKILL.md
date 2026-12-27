@@ -85,7 +85,7 @@ Put everything you need to say about a question inside its body, so the user can
 - what two conflicting answers were
 - where a suggestion found in a file, a search or a tool came from, like "`pnpm-lock.yaml` is in the repo root", so the user can judge how much to trust it
 
-Ask in plain text, not with the `AskUserQuestion` tool. Its fixed choices don't let the user accept a suggestion with "yes", answer by number, or answer in their own words. If a question has choices, write them as plain text in the question body.
+Ask in plain text, not with the `AskUserQuestion` tool. Its fixed choices don't let the user accept a suggestion with "yes", answer by number, or answer in their own words. If a question has choices, number them and write them as plain text in the question body.
 
 Format the question with this template, replacing only the parts in `<>` and copying the rest unchanged:
 ```
