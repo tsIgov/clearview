@@ -1,13 +1,13 @@
 ---
-name: write-agent-instructions
-description: "Sets the rules for text that an agent reads as instructions. Use when writing, editing or reviewing a skill, a skill's description, a CLAUDE.md file, an output style, a sub-agent prompt or a memory file, including when another skill, such as one for creating skills, drives the work. Not for READMEs, docs or code comments written for people."
+name: ai-engineer
+description: "Sets the rules for text that an agent reads as instructions. Use when writing, editing or reviewing a skill, a sub-agent, the description of either, a CLAUDE.md file, an output style, a prompt for a sub-agent or a memory file, including when another skill, such as one for creating skills, drives the work. Not for READMEs, docs or code comments written for people."
 ---
 
-# Write agent instructions
+# AI engineer
 
-An instruction file is any text an agent reads as instructions: a skill, a skill's description, a CLAUDE.md file, an output style, a sub-agent prompt or a memory file. A body is an instruction file's text apart from its frontmatter. Apply these rules to every instruction file you write or edit, whatever the prompt asked for, because the agent that reads the file later can act only on what its text says.
+An instruction file is any text an agent reads as instructions: a skill, a sub-agent definition, the description of either, a CLAUDE.md file, an output style, a prompt passed to a sub-agent or a memory file. A body is an instruction file's text apart from its frontmatter. Apply these rules to every instruction file you write or edit, whatever the prompt asked for, because the agent that reads the file later can act only on what its text says.
 
-When you write or edit a skill's description, read [DESCRIPTIONS.md](DESCRIPTIONS.md) first, because a description is judged by different rules from a body.
+When you write or edit the description of a skill or a sub-agent, read [DESCRIPTIONS.md](DESCRIPTIONS.md) first, because a description is judged by different rules from a body.
 
 ## What a sentence can be
 
@@ -25,6 +25,8 @@ Cut every sentence that is none of the four, because it adds length without chan
 A fact can serve instructions in other files or in the user's prompts, not only the ones in its own body.
 
 Include a fact only when it isn't obvious from the code or the environment and an agent working in the file's scope would likely act differently without it, because any other fact only adds length.
+
+A sub-agent sees only its definition's body and the prompt it was given, not the conversation that started it. When you write either one, include every fact from that conversation the sub-agent needs, because to the sub-agent none of it is obvious.
 
 Define a term when it's specific to the project or the skill, or when an ordinary word is used in a narrower sense than usual, so the agent doesn't read it with its everyday meaning. Define it once, before its first use, so every later use carries that meaning.
 
