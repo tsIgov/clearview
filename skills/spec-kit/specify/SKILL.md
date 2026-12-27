@@ -117,7 +117,7 @@ Reply with the feature folder's path, the spec's path, and the checklist's resul
 
 ## Ask about the markers
 
-When the spec has markers, run the `clearview:interview` skill unless it's already running in this session, and add one question per marker. In each question's body, quote the part of the spec around the marker and give 3 suggested answers, each with what it means for the feature, because the user picks faster between concrete options.
+When the spec has markers, run the `clearview:facilitator` skill unless it's already running in this session, and add one question per marker. In each question's body, quote the part of the spec around the marker and give 3 suggested answers, each with what it means for the feature, because the user picks faster between concrete options.
 
 After each answer, replace its marker in the spec with the answer and update the checklist, so an interrupted session loses no answers. For a postponed or dropped question, leave its marker in the spec.
 

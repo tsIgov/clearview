@@ -10,7 +10,7 @@ The subject is the plan, decision or idea the user wants to think through. Help 
 
 ## Start the interview
 
-Run the `clearview:interview` skill unless it's already running in this session, so that every question goes through it, including the one about the subject.
+Run the `clearview:facilitator` skill unless it's already running in this session, so that every question goes through it, including the one about the subject.
 
 Take the subject from the arguments: $ARGUMENTS
 

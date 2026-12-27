@@ -37,7 +37,7 @@ Follow the decisions in `plan.md` and `research.md`, and the field constraints i
 
 After finishing each task, change its `- [ ]` to `- [X]` in `tasks.md` right away, so the file shows the real progress if the run stops.
 
-When the feature folder and the codebase don't settle something a task needs, run the `clearview:interview` skill unless it's already running in this session, and add the question to it. Wait for the answer before continuing that task, because a guess becomes a decision the user never made. When the answer changes what the spec or plan says, update that file too.
+When the feature folder and the codebase don't settle something a task needs, run the `clearview:facilitator` skill unless it's already running in this session, and add the question to it. Wait for the answer before continuing that task, because a guess becomes a decision the user never made. When the answer changes what the spec or plan says, update that file too.
 
 When a task fails and you can't fix it, stop and report the task, the error and what you tried. When a `[P]` task fails, finish the other `[P]` tasks in its group first.
 

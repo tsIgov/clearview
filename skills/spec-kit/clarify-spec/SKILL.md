@@ -46,7 +46,7 @@ When there are no open points, say so in one line and stop.
 
 ## Ask
 
-Run the `clearview:interview` skill unless it's already running in this session, and add one question per open point. Take each question's suggestion from the spec, the constitution and the project's docs when they point to an answer.
+Run the `clearview:facilitator` skill unless it's already running in this session, and add one question per open point. Take each question's suggestion from the spec, the constitution and the project's docs when they point to an answer.
 
 ## Write each answer
 

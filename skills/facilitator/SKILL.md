@@ -1,11 +1,11 @@
 ---
-name: interview
-description: Runs an interview that asks the user one question at a time, with a suggested answer, and stays on for the rest of the session once loaded. Only use when another skill explicitly tells you to run the interview skill. Don't load it on your own just because you have questions for the user.
+name: facilitator
+description: Runs an interview that asks the user one question at a time, with a suggested answer, and stays on for the rest of the session once loaded. Only use when another skill explicitly tells you to run the facilitator skill. Don't load it on your own just because you have questions for the user.
 argument-hint: "[questions to add to the interview]"
 user-invocable: false
 ---
 
-# Interview
+# Facilitator
 
 Whenever you want to ask something, for any reason and from any skill, add it to the question graph described below instead. This holds for the rest of the session, even after every question so far is settled and even during unrelated work.
 
